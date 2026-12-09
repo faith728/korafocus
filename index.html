@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KoraFocus Studio — Focus Flights, Study Rooms & AI Workspace</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================
+       DESIGN TOKENS & SCENIC STUDIO WALLPAPERS
+    ========================================= */
+    :root, [data-theme="obsidian"] {
+      --bg-primary: #07070a;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(99, 102, 241, 0.2), transparent 42%),
+                     radial-gradient(circle at 88% 85%, rgba(236, 72, 153, 0.14), transparent 45%),
+                     linear-gradient(145deg, #07070a 0%, #0e0e16 100%);
+      --surface-sidebar: rgba(12, 12, 18, 0.85);
+      --surface-card: rgba(18, 18, 26, 0.74);
+      --surface-elevated: rgba(32, 32, 44, 0.62);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --text-main: #fafafa;
+      --text-muted: #9ca3af;
+      --accent: #818cf8;
+      --accent-strong: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.38);
+    }
+
+    [data-theme="matcha"] {
+      --bg-primary: #08100c;
+      --bg-gradient: radial-gradient(circle at 18% 12%, rgba(52, 211, 153, 0.2), transparent 45%),
+                     radial-gradient(circle at 85% 85%, rgba(163, 230, 53, 0.14), transparent 45%),
+                     linear-gradient(145deg, #07100b 0%, #0d1d14 100%);
+      --surface-sidebar: rgba(10, 20, 15, 0.88);
+      --surface-card: rgba(15, 28, 21, 0.76);
+      --surface-elevated: rgba(26, 46, 35, 0.65);
+      --border-subtle: rgba(167, 243, 208, 0.12);
+      --text-main: #ecfdf5;
+      --text-muted: #9ca3af;
+      --accent: #34d399;
+      --accent-strong: #10b981;
+      --accent-glow: rgba(16, 185, 129, 0.38);
+    }
+
+    [data-theme="ember"] {
+      --bg-primary: #100908;
+      --bg-gradient: radial-gradient(circle at 18% 12%, rgba(251, 146, 60, 0.22), transparent 45%),
+                     radial-gradient(circle at 85% 85%, rgba(244, 63, 94, 0.16), transparent 45%),
+                     linear-gradient(145deg, #110807 0%, #200f0c 100%);
+      --surface-sidebar: rgba(20, 11, 10, 0.88);
+      --surface-card: rgba(28, 16, 14, 0.76);
+      --surface-elevated: rgba(46, 26, 22, 0.65);
+      --border-subtle: rgba(253, 186, 116, 0.12);
+      --text-main: #fff7ed;
+      --text-muted: #a8a29e;
+      --accent: #fb923c;
+      --accent-strong: #f97316;
+      --accent-glow: rgba(249, 115, 22, 0.38);
+    }
+
+    /* PRO AMBIENT SCENE OVERRIDES */
+    [data-scene="aurora"] {
+      --bg-gradient: radial-gradient(ellipse at 20% 20%, rgba(16, 185, 129, 0.32), transparent 50%),
+                     radial-gradient(ellipse at 80% 30%, rgba(99, 102, 241, 0.32), transparent 55%),
+                     linear-gradient(160deg, #050814 0%, #091526 55%, #050a14 100%);
+    }
+    [data-scene="kyoto"] {
+      --bg-gradient: radial-gradient(circle at 75% 20%, rgba(244, 63, 94, 0.3), transparent 48%),
+                     radial-gradient(circle at 20% 80%, rgba(251, 191, 36, 0.2), transparent 50%),
+                     linear-gradient(145deg, #160912 0%, #230e1c 55%, #12080f 100%);
+    }
+    [data-scene="rainy-cafe"] {
+      --bg-gradient: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.24), transparent 50%),
+                     radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.2), transparent 50%),
+                     linear-gradient(160deg, #090d16 0%, #121a29 55%, #0c1017 100%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.3s ease;
+    }
+
+    .font-mono-timer { font-family: 'JetBrains Mono', monospace; }
+
+    .glass-sidebar {
+      background: var(--surface-sidebar);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .glass-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.45);
+    }
+
+    .elevated-pill {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .accent-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 10px 25px -6px var(--accent-glow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+    .accent-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .accent-btn:active { transform: translateY(1px); }
+
+    .pro-badge-grad {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24, #f97316);
+      color: #111827;
+    }
+
+    /* Range Sliders */
+    input[type="range"].sound-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+    input[type="range"].sound-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+
+    /* =========================================
+       ANIMATED FLIGHT SKY ENGINE
+    ========================================= */
+    @keyframes driftCloudsSlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes driftCloudsFast {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes planeHover {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      25% { transform: translateY(-3.5px) rotate(-1.5deg); }
+      75% { transform: translateY(3px) rotate(1.5deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+    @keyframes radarPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cloud-layer-slow { animation: driftCloudsSlow 28s linear infinite; }
+    .cloud-layer-fast { animation: driftCloudsFast 15s linear infinite; }
+    .plane-alive { animation: planeHover 3.4s ease-in-out infinite; }
+    .flight-paused .cloud-layer-slow,
+    .flight-paused .cloud-layer-fast,
+    .flight-paused .plane-alive { animation-play-state: paused; }
+    .star-dot { animation: starTwinkle 3s ease-in-out infinite; }
+    .radar-ring { animation: radarPulse 2.2s ease-out infinite; }
+    .view-animate { animation: fadeSlideUp 0.28s ease-out; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/30">
+
+  <!-- Confetti Overlay & Toast Container -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+  <!-- =========================================
+       APP SHELL: LEFT NAVIGATION SIDEBAR + MAIN STAGE
+  ========================================= -->
+  <div class="min-h-screen flex">
+
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside id="app-sidebar" class="glass-sidebar fixed lg:sticky top-0 left-0 z-40 h-screen w-72 flex flex-col justify-between p-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0">
+      <div>
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between mb-8 px-1">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl accent-btn flex items-center justify-center text-white font-bold shadow-lg">
+              <i data-lucide="plane" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-base tracking-tight flex items-center gap-1.5">
+                <span>KoraFocus</span>
+                <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-[var(--accent)]">Studio</span>
+              </div>
+              <p class="text-[11px] text-[var(--text-muted)]">Focus Flights & Co-Working</p>
+            </div>
+          </div>
+
+          <button id="close-mobile-sidebar" class="lg:hidden p-2 rounded-xl elevated-pill text-[var(--text-muted)]">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-[var(--text-muted)] px-3 mb-2">
+          Workspace
+        </div>
+        <nav class="flex flex-col gap-1.5 mb-7">
+          <button data-nav="cockpit" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-bold bg-white/10 text-white transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="compass" class="w-4 h-4 text-[var(--accent)]"></i>
+              <span>Focus Cockpit</span>
+            </span>
+            <span id="nav-flight-pill" class="text-[10px] font-mono-timer px-2 py-0.5 rounded-md bg-[var(--accent)]/20 text-[var(--accent)]">25:00</span>
+          </button>
+
+          <button data-nav="rooms" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[var(--text-muted)] hover:text-white hover:bg-white/5 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="users" class="w-4 h-4 text-[var(--accent)]"></i>
+              <span>Study Rooms</span>
+            </span>
+            <span class="flex items-center gap-1 text-[10px] font-bold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Live</span>
+            </span>
+          </button>
+
+          <button data-nav="planner" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[var(--text-muted)] hover:text-white hover:bg-white/5 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="check-square" class="w-4 h-4 text-[var(--accent)]"></i>
+              <span>Tasks & Notes</span>
+            </span>
+            <span id="nav-tasks-count" class="text-[11px] font-mono-timer text-[var(--text-muted)]">2</span>
+          </button>
+
+          <button data-nav="ai" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-[var(--text-muted)] hover:text-white hover:bg-white/5 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[var(--accent)]"></i>
+              <span>Kora AI Co-Pilot</span>
+            </span>
+          </button>
+        </nav>
+
+        <!-- Account & Preferences Links -->
+        <div class="text-[10px] font-extrabold uppercase tracking-widest text-[var(--text-muted)] px-3 mb-2">
+          Preferences & Billing
+        </div>
+        <nav class="flex flex-col gap-1.5">
+          <button data-nav="settings" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold text-[var(--text-muted)] hover:text-white hover:bg-white/5 transition">
+            <i data-lucide="settings" class="w-4 h-4 text-[var(--accent)]"></i>
+            <span>Settings & Scenes</span>
+          </button>
+
+          <button id="sidebar-upgrade-btn" class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-extrabold text-amber-300 hover:bg-amber-400/10 transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="crown" class="w-4 h-4"></i>
+              <span id="sidebar-plan-text">Upgrade to Pro</span>
+            </span>
+            <span class="pro-badge-grad text-[9px] font-extrabold px-1.5 py-0.5 rounded">PRO</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom User Account Card (Sign In / Profile / Log Out) -->
+      <div class="pt-4 border-t border-white/10">
+        <!-- Signed-Out Guest State -->
+        <div id="sidebar-guest-box" class="p-3.5 rounded-2xl elevated-pill">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-[var(--text-muted)]">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Guest Traveler</div>
+              <div class="text-[11px] text-[var(--text-muted)]">Sign in to sync & join rooms</div>
+            </div>
+          </div>
+          <button id="sidebar-signin-btn" class="w-full py-2.5 rounded-xl accent-btn text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>Sign In / Create Account</span>
+          </button>
+        </div>
+
+        <!-- Signed-In Member State -->
+        <div id="sidebar-member-box" class="hidden p-3.5 rounded-2xl elevated-pill">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="sidebar-avatar" class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center text-white font-extrabold text-sm shrink-0">
+                C
+              </div>
+              <div class="min-w-0">
+                <div id="sidebar-user-name" class="text-xs font-bold text-white truncate">Creator</div>
+                <div id="sidebar-user-email" class="text-[11px] text-[var(--text-muted)] truncate">creator@korafocus.app</div>
+              </div>
+            </div>
+            <span id="sidebar-member-badge" class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/10 text-[var(--accent)] shrink-0">
+              Free
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-nav="settings" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[11px] font-semibold text-white transition">
+              Account
+            </button>
+            <button id="sidebar-logout-btn" class="py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-[11px] font-semibold text-rose-300 flex items-center justify-center gap-1 transition">
+              <i data-lucide="log-out" class="w-3 h-3"></i>
+              <span>Log Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =========================================
+         MAIN CONTENT COLUMN (TOP BAR + SPACIOUS VIEWS)
+    ========================================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Clean Top Utility Header -->
+      <header class="sticky top-0 z-20 px-5 sm:px-8 py-4 flex items-center justify-between gap-4 border-b border-white/[0.06] bg-black/20 backdrop-blur-xl">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" class="lg:hidden p-2.5 rounded-xl elevated-pill text-white">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <h1 id="topbar-page-title" class="text-base sm:text-lg font-extrabold tracking-tight">Focus Cockpit</h1>
+            <p id="topbar-greeting" class="text-xs text-[var(--text-muted)] hidden sm:block">Good Afternoon — Ready for takeoff</p>
+          </div>
+        </div>
+
+        <!-- Right Status Strip: Active Study Room Pill, Streak, XP & Account Trigger -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Active Study Room Indicator -->
+          <button id="topbar-room-pill" data-nav="rooms" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl elevated-pill text-xs font-semibold hover:border-[var(--accent)] transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="topbar-room-name">Solo Flight</span>
+          </button>
+
+          <!-- Streak -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl elevated-pill text-xs font-bold">
+            <span>🔥</span>
+            <span><span id="streak-count">1</span>d</span>
+          </div>
+
+          <!-- XP Level Pill -->
+          <div class="hidden sm:flex items-center gap-2.5 px-3 py-1.5 rounded-xl elevated-pill">
+            <span class="text-xs font-bold text-[var(--accent)]">Lvl <span id="user-level">1</span></span>
+            <div class="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="xp-bar-fill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          <!-- Top-Right Account / Sign In Button -->
+          <button id="topbar-auth-btn" class="px-3.5 py-2 rounded-xl elevated-pill hover:border-white/25 text-xs font-bold flex items-center gap-2 transition">
+            <i data-lucide="user-circle-2" class="w-4 h-4 text-[var(--accent)]"></i>
+            <span id="topbar-auth-label">Sign In</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================
+           VIEW CONTAINER (EACH SECTION HAS ITS OWN ROOM TO BREATHE)
+      ========================================= -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-8">
+
+        <!-- =================================================
+             VIEW 1: FOCUS COCKPIT (FLIGHT TIMER + AMBIENT AUDIO)
+        ================================================= -->
+        <section id="view-cockpit" class="page-view view-animate flex flex-col gap-6">
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+            <!-- Main Flight Timer Card (7 cols) -->
+            <div id="timer-card" class="xl:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+              <!-- Session Mode Switcher -->
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl elevated-pill w-full sm:w-auto">
+                  <button data-mode="focus" class="mode-tab py-2 px-4 rounded-xl text-xs font-bold bg-white/15 text-white shadow transition">Focus Flight</button>
+                  <button data-mode="short" class="mode-tab py-2 px-4 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">Short Layover</button>
+                  <button data-mode="long" class="mode-tab py-2 px-4 rounded-xl text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">Long Rest</button>
+                </div>
+
+                <span id="flight-distance-badge" class="text-xs font-mono-timer text-[var(--text-muted)]">
+                  13,560 km • Long Haul
+                </span>
+              </div>
+
+              <!-- Flight Route Selector Bar -->
+              <div class="grid grid-cols-11 items-center gap-2 p-3 rounded-2xl elevated-pill mb-6">
+                <div class="col-span-5">
+                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Departure</label>
+                  <select id="flight-origin" class="w-full bg-black/35 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[var(--accent)] cursor-pointer">
+                    <option value="ACC|Accra|🇬🇭">🇬🇭 ACC • Accra</option>
+                    <option value="NYC|New York|🇺🇸">🇺🇸 NYC • New York</option>
+                    <option value="LON|London|🇬🇧">🇬🇧 LON • London</option>
+                    <option value="LOS|Lagos|🇳🇬">🇳🇬 LOS • Lagos</option>
+                    <option value="DXB|Dubai|🇦🇪">🇦🇪 DXB • Dubai</option>
+                    <option value="TYO|Tokyo|🇯🇵">🇯🇵 TYO • Tokyo</option>
+                  </select>
+                </div>
+
+                <div class="col-span-1 flex justify-center pt-4">
+                  <button type="button" id="swap-route-btn" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-[var(--accent)] transition" title="Reverse Flight">
+                    <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div class="col-span-5">
+                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Destination</label>
+                  <select id="flight-destination" class="w-full bg-black/35 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[var(--accent)] cursor-pointer">
+                    <option value="TYO|Tokyo|🇯🇵" selected>🇯🇵 TYO • Tokyo</option>
+                    <option value="PAR|Paris|🇫🇷">🇫🇷 PAR • Paris</option>
+                    <option value="KEF|Reykjavik|🇮🇸">🇮🇸 KEF • Reykjavik</option>
+                    <option value="SIN|Singapore|🇸🇬">🇸🇬 SIN • Singapore</option>
+                    <option value="CPT|Cape Town|🇿🇦">🇿🇦 CPT • Cape Town</option>
+                    <option value="ACC|Accra|🇬🇭">🇬🇭 ACC • Accra</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Animated Sky Viewport -->
+              <div id="flight-sky-stage" class="flight-paused relative w-full h-64 sm:h-72 rounded-3xl overflow-hidden mb-6 border border-white/15 flex flex-col justify-between p-5"
+                   style="background: linear-gradient(180deg, rgba(10,14,32,0.94) 0%, rgba(28,37,75,0.78) 55%, rgba(99,102,241,0.24) 100%);">
+
+                <!-- Twinkling Stars -->
+                <div class="absolute inset-0 pointer-events-none">
+                  <span class="star-dot absolute top-5 left-[15%] w-1 h-1 rounded-full bg-white"></span>
+                  <span class="star-dot absolute top-9 left-[38%] w-1.5 h-1.5 rounded-full bg-indigo-200" style="animation-delay: 0.8s;"></span>
+                  <span class="star-dot absolute top-6 left-[65%] w-1 h-1 rounded-full bg-white" style="animation-delay: 1.5s;"></span>
+                  <span class="star-dot absolute top-12 left-[84%] w-1.5 h-1.5 rounded-full bg-amber-200" style="animation-delay: 2.1s;"></span>
+                </div>
+
+                <!-- Parallax Cloud Layer 1 -->
+                <div class="cloud-layer-slow absolute top-8 left-0 flex w-[200%] opacity-25 pointer-events-none">
+                  <div class="w-1/2 flex justify-around">
+                    <div class="w-28 h-7 rounded-full bg-white blur-md"></div>
+                    <div class="w-36 h-8 rounded-full bg-indigo-100 blur-md mt-4"></div>
+                    <div class="w-24 h-6 rounded-full bg-white blur-md"></div>
+                  </div>
+                  <div class="w-1/2 flex justify-around">
+                    <div class="w-28 h-7 rounded-full bg-white blur-md"></div>
+                    <div class="w-36 h-8 rounded-full bg-indigo-100 blur-md mt-4"></div>
+                    <div class="w-24 h-6 rounded-full bg-white blur-md"></div>
+                  </div>
+                </div>
+
+                <!-- Parallax Cloud Layer 2 -->
+                <div class="cloud-layer-fast absolute bottom-4 left-0 flex w-[200%] opacity-35 pointer-events-none">
+                  <div class="w-1/2 flex justify-around">
+                    <div class="w-32 h-8 rounded-full bg-white/80 blur-md"></div>
+                    <div class="w-40 h-10 rounded-full bg-sky-100/70 blur-lg"></div>
+                    <div class="w-28 h-7 rounded-full bg-white/80 blur-md"></div>
+                  </div>
+                  <div class="w-1/2 flex justify-around">
+                    <div class="w-32 h-8 rounded-full bg-white/80 blur-md"></div>
+                    <div class="w-40 h-10 rounded-full bg-sky-100/70 blur-lg"></div>
+                    <div class="w-28 h-7 rounded-full bg-white/80 blur-md"></div>
+                  </div>
+                </div>
+
+                <!-- Telemetry HUD -->
+                <div class="relative z-10 flex items-center justify-between text-xs">
+                  <span id="timer-status-badge" class="px-3 py-1 rounded-full bg-black/50 border border-white/10 font-bold uppercase tracking-wider text-[var(--accent)]">
+                    Boarding Gate
+                  </span>
+                  <div class="flex items-center gap-2 font-mono-timer text-white/90 bg-black/45 px-3 py-1 rounded-full border border-white/10">
+                    <span id="flight-alt-readout">ALT 0 ft</span>
+                    <span>•</span>
+                    <span id="flight-pct-readout">0%</span>
+                  </div>
+                </div>
+
+                <!-- Curved Flight Arc & Jet -->
+                <div class="relative z-10 w-full h-28 my-auto">
+                  <svg id="flight-arc-svg" viewBox="0 0 360 95" class="w-full h-full overflow-visible">
+                    <defs>
+                      <linearGradient id="flightTrailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(255,255,255,0.15)" />
+                        <stop offset="100%" stop-color="var(--accent)" />
+                      </linearGradient>
+                    </defs>
+                    <path id="flight-base-path" d="M 28 74 Q 180 4 332 74" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+                    <path id="flight-progress-path" d="M 28 74 Q 180 4 332 74" fill="none" stroke="url(#flightTrailGrad)" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="28" cy="74" r="5" fill="var(--accent)" />
+                    <text id="svg-origin-code" x="28" y="91" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">ACC</text>
+                    <circle cx="332" cy="74" r="6" fill="none" stroke="var(--accent)" stroke-width="1.5" class="radar-ring" style="transform-origin: 332px 74px;" />
+                    <circle cx="332" cy="74" r="5" fill="#fbbf24" />
+                    <text id="svg-dest-code" x="332" y="91" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800" font-family="JetBrains Mono, monospace">TYO</text>
+
+                    <g id="airplane-marker" transform="translate(28, 74) rotate(-22)">
+                      <g class="plane-alive">
+                        <ellipse cx="-14" cy="0" rx="10" ry="3" fill="var(--accent)" opacity="0.55" />
+                        <path d="M14 0 L4 -3 L-4 -13 L-8 -13 L-3 -2 L-11 -2 L-14 -6 L-17 -6 L-15 0 L-17 6 L-14 6 L-11 2 L-3 2 L-8 13 L-4 13 L4 3 Z" fill="#ffffff" stroke="var(--accent-strong)" stroke-width="1" />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Countdown & Route Footer -->
+                <div class="relative z-10 flex items-end justify-between">
+                  <div>
+                    <div id="timer-display" class="font-mono-timer text-5xl sm:text-6xl font-extrabold tracking-tight leading-none text-white">
+                      25:00
+                    </div>
+                    <div id="flight-route-subtitle" class="text-xs font-semibold text-white/80 mt-1.5">
+                      🇬🇭 Accra ✈️ 🇯🇵 Tokyo
+                    </div>
+                  </div>
+                  <div class="text-right text-xs text-white/80">
+                    <div class="font-bold text-[var(--accent)]" id="xp-reward-preview">+25 XP</div>
+                    <div>Flight #<span id="session-counter">1</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flight Action Controls -->
+              <div class="flex items-center gap-3">
+                <button id="reset-timer-btn" class="p-4 rounded-2xl elevated-pill text-[var(--text-muted)] hover:text-white transition" title="Reset Flight">
+                  <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                </button>
+
+                <button id="toggle-timer-btn" class="flex-1 py-4 px-6 rounded-2xl accent-btn text-white font-bold text-base flex items-center justify-center gap-2.5 cursor-pointer">
+                  <span id="toggle-timer-icon-wrap" class="flex items-center justify-center">
+                    <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                  </span>
+                  <span id="toggle-timer-label">Take Off ✈️</span>
+                </button>
+
+                <button id="skip-timer-btn" class="p-4 rounded-2xl elevated-pill text-[var(--text-muted)] hover:text-white transition" title="Complete Flight">
+                  <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Companion Stack: Active Target + Soundscape Mixer + Daily Goal (5 cols) -->
+            <div class="xl:col-span-5 flex flex-col gap-6">
+
+              <!-- Current Mission Card -->
+              <div class="glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent)] flex items-center gap-1.5">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    <span>In-Flight Mission</span>
+                  </span>
+                  <button data-nav="planner" class="text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">
+                    Switch Task →
+                  </button>
+                </div>
+
+                <div class="p-4 rounded-2xl elevated-pill flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div id="active-task-title" class="text-sm sm:text-base font-bold truncate">Select a task to lock in</div>
+                    <div class="text-xs text-[var(--text-muted)] mt-0.5">Completed flights auto-log progress here</div>
+                  </div>
+                  <span id="active-task-pomo-badge" class="hidden text-xs font-mono-timer px-2.5 py-1 rounded-lg bg-white/10 shrink-0">0/1 🍅</span>
+                </div>
+              </div>
+
+              <!-- Ambient Cabin Soundscape Mixer -->
+              <div class="glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="text-sm font-extrabold flex items-center gap-2">
+                      <i data-lucide="headphones" class="w-4 h-4 text-[var(--accent)]"></i>
+                      <span>Cabin Soundscapes</span>
+                    </h2>
+                    <p class="text-xs text-[var(--text-muted)] mt-0.5">Mix calming background audio</p>
+                  </div>
+                  <button id="mute-all-audio-btn" class="text-xs font-semibold px-3 py-1.5 rounded-xl elevated-pill text-[var(--text-muted)] hover:text-white transition flex items-center gap-1.5">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    <span id="mute-label">Active</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <div class="p-3 rounded-2xl elevated-pill">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span>🌧️ Soft Rain</span>
+                      <span id="vol-rain-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="0" data-channel="rain" class="sound-slider w-full" />
+                  </div>
+
+                  <div class="p-3 rounded-2xl elevated-pill">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span>🌊 Cabin Hum (Brown Noise)</span>
+                      <span id="vol-brown-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="0" data-channel="brown" class="sound-slider w-full" />
+                  </div>
+
+                  <div class="p-3 rounded-2xl elevated-pill">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="flex items-center gap-1.5">🍃 Forest Breeze <span class="pro-lock-tag text-[9px] font-extrabold px-1.5 rounded pro-badge-grad">PRO</span></span>
+                      <span id="vol-wind-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="0" data-channel="wind" data-pro-feature="ambient-wind" class="sound-slider w-full" />
+                  </div>
+
+                  <div class="p-3 rounded-2xl elevated-pill">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="flex items-center gap-1.5">✨ Alpha Wave Pad <span class="pro-lock-tag text-[9px] font-extrabold px-1.5 rounded pro-badge-grad">PRO</span></span>
+                      <span id="vol-pad-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="0" data-channel="pad" data-pro-feature="ambient-pad" class="sound-slider w-full" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Connected Music Player (Spotify & YouTube) -->
+              <div class="glass-card rounded-3xl p-6">
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h2 class="text-sm font-extrabold flex items-center gap-2">
+                      <i data-lucide="music" class="w-4 h-4 text-[var(--accent)]"></i>
+                      <span>Spotify & YouTube Cabin Audio</span>
+                    </h2>
+                    <p class="text-xs text-[var(--text-muted)] mt-0.5">Paste any Spotify or YouTube link to play your own music</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 text-[10px] font-extrabold">Spotify</span>
+                    <span class="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 text-[10px] font-extrabold">YouTube</span>
+                  </div>
+                </div>
+
+                <!-- Paste Custom Link Form -->
+                <form id="media-link-form" class="flex gap-2 mb-3">
+                  <input id="media-url-input" type="url" placeholder="Paste Spotify playlist/track or YouTube URL..." class="flex-1 px-3.5 py-2.5 rounded-xl elevated-pill text-xs text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" required />
+                  <button type="submit" class="accent-btn text-white text-xs font-bold px-4 py-2.5 rounded-xl shrink-0 cursor-pointer">
+                    Play
+                  </button>
+                </form>
+
+                <!-- Quick Curated Stations -->
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                  <button type="button" data-media-preset="https://www.youtube.com/watch?v=jfKfPfyJRdk" class="media-preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg elevated-pill hover:border-[var(--accent)] transition">
+                    🎧 Lofi Girl Radio (YT)
+                  </button>
+                  <button type="button" data-media-preset="https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn" class="media-preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg elevated-pill hover:border-emerald-400 transition">
+                    🟢 Lofi Beats (Spotify)
+                  </button>
+                  <button type="button" data-media-preset="https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ" class="media-preset-btn text-[11px] font-semibold px-2.5 py-1 rounded-lg elevated-pill hover:border-emerald-400 transition">
+                    🎹 Deep Focus (Spotify)
+                  </button>
+                </div>
+
+                <!-- Embedded Player Frame -->
+                <div id="media-embed-container" class="rounded-2xl overflow-hidden border border-white/10 bg-black/40">
+                  <iframe id="media-player-iframe"
+                    src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                    class="block w-full">
+                  </iframe>
+                </div>
+              </div>
+
+              <!-- Daily Progress Summary Card -->
+              <div class="glass-card rounded-3xl p-6 flex items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider">Today's Flight Log</div>
+                  <div class="text-lg font-extrabold mt-1"><span id="today-minutes">0</span> mins focused</div>
+                  <div id="daily-goal-badge" class="text-xs font-mono-timer text-[var(--accent)] mt-0.5">0 / 4 Pomodoros</div>
+                </div>
+                <div class="w-24 h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="daily-goal-bar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================
+             VIEW 2: LIVE STUDY ROOMS (CO-WORKING LOUNGES)
+        ================================================= -->
+        <section id="view-rooms" class="page-view view-animate hidden flex-col gap-6">
+          <!-- Study Rooms Hero Header -->
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[11px] font-bold flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>148 Students & Builders Studying Now</span>
+                </span>
+              </div>
+              <h2 class="text-2xl font-extrabold tracking-tight">Live Study Rooms</h2>
+              <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+                Body-double with focused creators worldwide. Join a cabin or create your own private room.
+              </p>
+            </div>
+
+            <button id="open-create-room-btn" class="accent-btn text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl flex items-center gap-2 shrink-0 cursor-pointer">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Create Study Room</span>
+            </button>
+          </div>
+
+          <!-- Active Room Lounge (Shown when user joins a room) -->
+          <div id="active-room-panel" class="hidden glass-card rounded-3xl p-6 sm:p-7 border-2 border-[var(--accent)]/60">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-5 border-b border-white/10">
+              <div>
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--accent)]">Currently Seated In</div>
+                <h3 id="joined-room-title" class="text-xl font-extrabold mt-0.5">🇬🇭 Accra Night Owls — Deep Work</h3>
+                <p id="joined-room-vibe" class="text-xs text-[var(--text-muted)] mt-0.5">Silent accountability • 50/10 sprint cadence</p>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button data-nav="cockpit" class="accent-btn text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                  <i data-lucide="plane-takeoff" class="w-3.5 h-3.5"></i>
+                  <span>Open Flight Timer</span>
+                </button>
+                <button id="leave-room-btn" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition">
+                  Leave Room
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Live Room Members Desk -->
+              <div class="lg:col-span-7">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
+                  Active Desks in Room
+                </div>
+                <div id="room-members-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <!-- Quick Accountability Check-In Feed -->
+              <div class="lg:col-span-5 flex flex-col">
+                <div class="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
+                  Goal Check-In Board
+                </div>
+                <div id="room-checkin-feed" class="flex-1 rounded-2xl elevated-pill p-3.5 max-h-56 overflow-y-auto flex flex-col gap-2.5 mb-3 text-xs"></div>
+                <form id="room-checkin-form" class="flex gap-2">
+                  <input id="room-checkin-input" type="text" placeholder="Share what you're working on..." class="flex-1 px-3.5 py-2.5 rounded-xl elevated-pill text-xs focus:outline-none focus:border-[var(--accent)]" required />
+                  <button type="submit" class="accent-btn text-white text-xs font-bold px-4 py-2.5 rounded-xl">Post</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directory of Available Study Rooms -->
+          <div id="study-rooms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- =================================================
+             VIEW 3: TASKS & NOTES WORKSPACE (CLEAN 2-COLUMN)
+        ================================================= -->
+        <section id="view-planner" class="page-view view-animate hidden flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Column: Task Planner (6 cols) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7 flex flex-col min-h-[540px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-lg font-extrabold">Task Planner</h2>
+                    <span id="task-limit-badge" class="text-[11px] font-mono-timer px-2.5 py-0.5 rounded-full elevated-pill text-[var(--text-muted)]">2 / 5 Free</span>
+                  </div>
+                  <p class="text-xs text-[var(--text-muted)]">Click any task to assign it to your next flight</p>
+                </div>
+
+                <div class="flex items-center gap-1 p-1 rounded-xl elevated-pill text-xs">
+                  <button data-filter="all" class="task-filter-btn px-2.5 py-1 rounded-lg font-bold bg-white/15 text-white">All</button>
+                  <button data-filter="active" class="task-filter-btn px-2.5 py-1 rounded-lg font-semibold text-[var(--text-muted)]">Active</button>
+                  <button data-filter="completed" class="task-filter-btn px-2.5 py-1 rounded-lg font-semibold text-[var(--text-muted)]">Done</button>
+                </div>
+              </div>
+
+              <!-- Add Task Form -->
+              <form id="add-task-form" class="p-3.5 rounded-2xl elevated-pill mb-5 flex flex-col gap-3">
+                <div class="flex gap-2">
+                  <input id="new-task-input" type="text" placeholder="Add a new mission..." class="flex-1 bg-transparent text-sm font-medium placeholder:text-[var(--text-muted)] focus:outline-none px-1" required />
+                  <button type="submit" class="accent-btn text-white text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1 shrink-0 cursor-pointer">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Add</span>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-xs text-[var(--text-muted)]">
+                  <div class="flex items-center gap-2">
+                    <select id="new-task-priority" class="bg-black/30 border border-white/10 rounded-lg px-2 py-1 text-white font-semibold focus:outline-none">
+                      <option value="high">🔥 High</option>
+                      <option value="medium" selected>⚡ Medium</option>
+                      <option value="low">🌿 Low</option>
+                    </select>
+                    <select id="new-task-tag" class="bg-black/30 border border-white/10 rounded-lg px-2 py-1 text-white font-semibold focus:outline-none">
+                      <option value="Deep Work">💻 Deep Work</option>
+                      <option value="Study">📚 Study</option>
+                      <option value="Creative">🎨 Creative</option>
+                      <option value="Life Admin">📋 Life Admin</option>
+                    </select>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <span>Flights:</span>
+                    <button type="button" id="dec-est-pomo" class="w-5 h-5 rounded bg-white/10 text-white font-bold">-</button>
+                    <span id="est-pomo-display" class="font-mono-timer font-bold text-white px-1">2</span>
+                    <button type="button" id="inc-est-pomo" class="w-5 h-5 rounded bg-white/10 text-white font-bold">+</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="task-list" class="flex-1 flex flex-col gap-2.5 overflow-y-auto max-h-[340px] pr-1"></div>
+
+              <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span id="remaining-tasks-label">0 tasks remaining</span>
+                <button id="clear-completed-btn" class="hover:text-rose-400 transition">Clear Completed</button>
+              </div>
+            </div>
+
+            <!-- Right Column: Scratchpad Notes (6 cols) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-7 flex flex-col min-h-[540px]">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="text-lg font-extrabold">Focus Notes</h2>
+                    <span id="notes-limit-badge" class="text-[11px] font-mono-timer px-2.5 py-0.5 rounded-full elevated-pill text-[var(--text-muted)]">1 / 2 Free</span>
+                  </div>
+                  <p class="text-xs text-[var(--text-muted)]">Auto-saving notebook for study & project notes</p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button id="new-note-btn" class="accent-btn text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="file-plus" class="w-3.5 h-3.5"></i>
+                    <span>New</span>
+                  </button>
+                  <button id="export-note-btn" class="elevated-pill text-xs font-semibold px-3 py-2 rounded-xl text-[var(--text-muted)] hover:text-white flex items-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span class="pro-lock-tag text-[9px] font-extrabold px-1 rounded pro-badge-grad">PRO</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="notes-tabs-bar" class="flex items-center gap-2 overflow-x-auto pb-2 mb-3 border-b border-white/10"></div>
+
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <input id="note-title-input" type="text" placeholder="Note Title..." class="flex-1 bg-transparent text-base font-bold focus:outline-none text-white" />
+                <button id="delete-note-btn" class="p-2 rounded-xl elevated-pill text-[var(--text-muted)] hover:text-rose-400 transition" title="Delete Note">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <textarea id="note-content-input" placeholder="Jot down study notes, formulas, or ideas..." class="flex-1 w-full rounded-2xl elevated-pill p-4 text-sm leading-relaxed text-[var(--text-main)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] resize-none min-h-[280px]"></textarea>
+
+              <div class="mt-3 flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                <span id="note-word-count" class="font-mono-timer">0 words</span>
+                <button id="send-note-to-ai-btn" class="px-3 py-1.5 rounded-xl elevated-pill text-[var(--accent)] font-bold hover:bg-white/10 transition flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  <span>Extract Tasks with AI</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =================================================
+             VIEW 4: KORA AI CO-PILOT STUDIO
+        ================================================= -->
+        <section id="view-ai" class="page-view view-animate hidden flex-col gap-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col min-h-[600px]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xl font-extrabold">Kora AI Assistant</h2>
+                  <span id="ai-credits-badge" class="text-xs font-mono-timer px-3 py-1 rounded-full elevated-pill text-[var(--accent)]">
+                    3 / 3 Free Prompts Left
+                  </span>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                    🌐 Live Web Search Enabled
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+                  Ask anything—coding, math, essays, live news, business ideas, or turn any goal into study tasks.
+                </p>
+              </div>
+              <button type="button" id="clear-ai-chat-btn" class="px-3 py-2 rounded-xl elevated-pill text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">
+                New Chat
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-4">
+              <button type="button" data-ai-preset="Explain quantum computing in simple terms with a real-world analogy." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
+                🧠 Explain Any Topic
+              </button>
+              <button type="button" data-ai-preset="Write a clean Python function to fetch weather data and explain how it works." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
+                💻 Write & Debug Code
+              </button>
+              <button type="button" data-ai-preset="Break down my current project into 4 clear Pomodoro tasks with priorities." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
+                🪄 Plan Study Tasks
+              </button>
+              <button type="button" data-ai-preset="What are the latest breakthroughs in AI and space exploration right now?" class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
+                🌐 Live Web Research
+              </button>
+            </div>
+
+            <div id="ai-chat-feed" class="flex-1 rounded-2xl elevated-pill p-5 overflow-y-auto max-h-[380px] flex flex-col gap-3.5 mb-4 text-sm">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="text-xs font-bold text-[var(--accent)] mb-1">✨ Kora AI • Universal Intelligence</div>
+                <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+                  Ask me literally anything—homework, coding, writing, deep research with live web sources, or ask me to break a goal into Pomodoro tasks for your flight!
+                </p>
+              </div>
+            </div>
+
+            <form id="ai-prompt-form" class="flex items-center gap-3">
+              <input id="ai-prompt-input" type="text" placeholder="Ask any question (math, code, essays, live news, or study plans)..." class="flex-1 p-4 rounded-2xl elevated-pill text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" required />
+              <button type="submit" class="accent-btn text-white font-bold text-sm px-6 py-4 rounded-2xl flex items-center gap-2 shrink-0 cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Ask AI</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- =================================================
+             VIEW 5: DEDICATED SETTINGS, ACCOUNT & SCENES PAGE
+        ================================================= -->
+        <section id="view-settings" class="page-view view-animate hidden flex-col gap-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Account & Profile Settings (6 cols) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5">
+              <div>
+                <h2 class="text-lg font-extrabold flex items-center gap-2">
+                  <i data-lucide="user-cog" class="w-5 h-5 text-[var(--accent)]"></i>
+                  <span>Account & Traveler Profile</span>
+                </h2>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">Manage your sign-in status, display name, and subscription</p>
+              </div>
+
+              <!-- Profile Display Card -->
+              <div class="p-4 rounded-2xl elevated-pill flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div id="settings-avatar" class="w-12 h-12 rounded-2xl accent-btn flex items-center justify-center text-white font-extrabold text-lg shrink-0">
+                    G
+                  </div>
+                  <div class="min-w-0">
+                    <div id="settings-profile-name" class="text-base font-extrabold truncate">Guest Traveler</div>
+                    <div id="settings-profile-email" class="text-xs text-[var(--text-muted)] truncate">Not signed in</div>
+                  </div>
+                </div>
+                <span id="settings-plan-badge" class="text-xs font-extrabold uppercase px-3 py-1 rounded-full elevated-pill text-[var(--accent)] shrink-0">
+                  Free Plan
+                </span>
+              </div>
+
+              <!-- Edit Display Name (When Signed In) -->
+              <form id="profile-update-form" class="flex flex-col gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-[var(--text-muted)] mb-1.5">Display Name (Shown in Study Rooms)</label>
+                  <input id="settings-name-input" type="text" placeholder="Enter your name or handle" class="w-full p-3 rounded-xl elevated-pill text-sm font-semibold focus:outline-none focus:border-[var(--accent)]" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button type="submit" class="accent-btn text-white text-xs font-bold px-5 py-3 rounded-xl cursor-pointer">
+                    Save Profile Name
+                  </button>
+                  <button type="button" id="settings-auth-action-btn" class="px-5 py-3 rounded-xl elevated-pill text-xs font-bold hover:bg-white/10 transition">
+                    Sign In / Switch Account
+                  </button>
+                </div>
+              </form>
+
+              <!-- Subscription Management Box -->
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-bold text-white">Membership & Billing</div>
+                  <div class="text-xs text-[var(--text-muted)]">Unlock unlimited rooms, tasks, notes & AI</div>
+                </div>
+                <button id="settings-upgrade-btn" class="pro-badge-grad text-xs font-extrabold px-4 py-2.5 rounded-xl shadow cursor-pointer">
+                  Manage Plan
+                </button>
+              </div>
+
+              <!-- Connected Media Apps Integration -->
+              <div class="pt-4 border-t border-white/10 flex flex-col gap-3">
+                <div>
+                  <div class="text-xs font-bold text-white">Connected Music & Media Apps</div>
+                  <div class="text-xs text-[var(--text-muted)]">Link your default Spotify playlist or YouTube stream</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-2xl elevated-pill flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-extrabold text-xs">SP</span>
+                      <div>
+                        <div class="text-xs font-bold text-white">Spotify</div>
+                        <div id="spotify-conn-status" class="text-[10px] text-emerald-400">Ready • Embed Connected</div>
+                      </div>
+                    </div>
+                    <button type="button" id="connect-spotify-quick-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-bold">
+                      Set URL
+                    </button>
+                  </div>
+
+                  <div class="p-3 rounded-2xl elevated-pill flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-extrabold text-xs">YT</span>
+                      <div>
+                        <div class="text-xs font-bold text-white">YouTube</div>
+                        <div id="youtube-conn-status" class="text-[10px] text-rose-400">Ready • Player Connected</div>
+                      </div>
+                    </div>
+                    <button type="button" id="connect-youtube-quick-btn" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-bold">
+                      Set URL
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timer Cadence & Studio Visuals (6 cols) -->
+            <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5">
+              <div>
+                <h2 class="text-lg font-extrabold flex items-center gap-2">
+                  <i data-lucide="sliders" class="w-5 h-5 text-[var(--accent)]"></i>
+                  <span>Flight Durations & Studio Theme</span>
+                </h2>
+                <p class="text-xs text-[var(--text-muted)] mt-0.5">Customize your Pomodoro intervals and ambient backdrop</p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs text-[var(--text-muted)] mb-1">Focus (min)</label>
+                  <input id="setting-focus-min" type="number" min="1" max="120" value="25" class="w-full p-3 rounded-xl elevated-pill font-mono-timer font-bold text-center focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--text-muted)] mb-1">Short Break</label>
+                  <input id="setting-short-min" type="number" min="1" max="45" value="5" class="w-full p-3 rounded-xl elevated-pill font-mono-timer font-bold text-center focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--text-muted)] mb-1">Long Break</label>
+                  <input id="setting-long-min" type="number" min="1" max="60" value="15" class="w-full p-3 rounded-xl elevated-pill font-mono-timer font-bold text-center focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-[var(--text-muted)] mb-1">Daily Flight Goal (Pomodoros)</label>
+                <input id="setting-daily-goal" type="number" min="1" max="20" value="4" class="w-full p-3 rounded-xl elevated-pill font-mono-timer font-bold focus:outline-none" />
+              </div>
+
+              <!-- Accent Color Palette -->
+              <div>
+                <label class="block text-xs text-[var(--text-muted)] mb-2">Studio Color Accent</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" data-set-theme="obsidian" class="p-3 rounded-xl elevated-pill text-xs font-bold flex items-center justify-center gap-2 hover:border-indigo-400">
+                    <span class="w-3 h-3 rounded-full bg-indigo-500"></span> Obsidian
+                  </button>
+                  <button type="button" data-set-theme="matcha" class="p-3 rounded-xl elevated-pill text-xs font-bold flex items-center justify-center gap-2 hover:border-emerald-400">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span> Matcha
+                  </button>
+                  <button type="button" data-set-theme="ember" class="p-3 rounded-xl elevated-pill text-xs font-bold flex items-center justify-center gap-2 hover:border-orange-400">
+                    <span class="w-3 h-3 rounded-full bg-orange-500"></span> Ember
+                  </button>
+                </div>
+              </div>
+
+              <!-- Scenic Wallpapers -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs text-[var(--text-muted)]">Ambient Sky Scene</label>
+                  <span class="pro-lock-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad">PRO</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                  <button type="button" data-set-scene="default" class="p-3 rounded-xl elevated-pill hover:border-white/30">Default Cabin</button>
+                  <button type="button" data-set-scene="aurora" class="p-3 rounded-xl elevated-pill hover:border-emerald-400">🌌 Northern Aurora</button>
+                  <button type="button" data-set-scene="kyoto" class="p-3 rounded-xl elevated-pill hover:border-rose-400">🌸 Kyoto Dusk</button>
+                  <button type="button" data-set-scene="rainy-cafe" class="p-3 rounded-xl elevated-pill hover:border-sky-400">🌧️ Midnight Café</button>
+                </div>
+              </div>
+
+              <button id="save-settings-btn" class="w-full py-3.5 rounded-2xl accent-btn text-white text-sm font-bold cursor-pointer">
+                Save & Apply Studio Settings
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL 1: SIGN IN / CREATE ACCOUNT MODAL
+  ========================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/15 shadow-2xl view-animate">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center text-white">
+            <i data-lucide="plane" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="auth-modal-title" class="text-lg font-extrabold">Welcome Back</h3>
+            <p class="text-xs text-[var(--text-muted)]">Sign in to save flights & join study rooms</p>
+          </div>
+        </div>
+        <button id="close-auth-modal" class="p-2 rounded-xl elevated-pill hover:opacity-80">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Sign In / Sign Up Switcher -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl elevated-pill mb-5 text-xs">
+        <button type="button" id="auth-tab-signin" class="py-2 rounded-lg font-bold bg-white/15 text-white">Sign In</button>
+        <button type="button" id="auth-tab-signup" class="py-2 rounded-lg font-semibold text-[var(--text-muted)]">Create Account</button>
+      </div>
+
+      <form id="auth-form" class="flex flex-col gap-3.5">
+        <div id="auth-name-field" class="hidden">
+          <label class="block text-xs font-bold text-[var(--text-muted)] mb-1">Full Name / Study Handle</label>
+          <input id="auth-name-input" type="text" placeholder="e.g., Kwame Mensah" class="w-full p-3 rounded-xl elevated-pill text-sm focus:outline-none focus:border-[var(--accent)]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[var(--text-muted)] mb-1">Email Address</label>
+          <input id="auth-email-input" type="email" placeholder="you@example.com" class="w-full p-3 rounded-xl elevated-pill text-sm focus:outline-none focus:border-[var(--accent)]" required />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[var(--text-muted)] mb-1">Password</label>
+          <input id="auth-password-input" type="password" placeholder="••••••••" class="w-full p-3 rounded-xl elevated-pill text-sm focus:outline-none focus:border-[var(--accent)]" required />
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="mt-2 w-full py-3.5 rounded-2xl accent-btn text-white text-sm font-extrabold cursor-pointer">
+          Sign In to KoraFocus
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL 2: CREATE CUSTOM STUDY ROOM MODAL
+  ========================================= -->
+  <div id="create-room-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 sm:p-7 border border-white/15 shadow-2xl view-animate">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold">Create a Study Room</h3>
+        <button id="close-create-room-btn" class="p-2 rounded-xl elevated-pill">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="create-room-form" class="flex flex-col gap-3.5">
+        <div>
+          <label class="block text-xs font-bold text-[var(--text-muted)] mb-1">Room Name</label>
+          <input id="new-room-name" type="text" placeholder="e.g., Late Night Exam Prep Club" class="w-full p-3 rounded-xl elevated-pill text-sm focus:outline-none focus:border-[var(--accent)]" required />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[var(--text-muted)] mb-1">Study Vibe & Cadence</label>
+          <select id="new-room-vibe" class="w-full p-3 rounded-xl elevated-pill text-sm bg-black/40 text-white focus:outline-none">
+            <option value="Silent Accountability • 25/5 Sprints">🤫 Silent Accountability • 25/5 Sprints</option>
+            <option value="Deep Coding & Builders • 50/10 Sprints">💻 Deep Coding & Builders • 50/10 Sprints</option>
+            <option value="Chill Lofi & Rain • Open Study">🌧️ Chill Lofi & Rain • Open Study</option>
+          </select>
+        </div>
+
+        <button type="submit" class="mt-2 w-full py-3.5 rounded-2xl accent-btn text-white text-sm font-extrabold cursor-pointer">
+          Launch & Enter Room
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================
+       MODAL 3: UPGRADE PLANS MODAL
+  ========================================= -->
+  <div id="upgrade-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4 overflow-y-auto">
+    <div class="glass-card rounded-3xl max-w-3xl w-full p-6 sm:p-8 border border-white/15 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-4 mb-6">
+        <div>
+          <span class="pro-badge-grad text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full">KoraFocus Pro</span>
+          <h3 class="text-2xl font-extrabold mt-2">Upgrade Your Focus Studio</h3>
+          <p id="upgrade-trigger-reason" class="text-xs sm:text-sm text-[var(--text-muted)] mt-1">
+            Unlock unlimited tasks, unlimited notes, private study rooms, and full AI Co-Pilot power.
+          </p>
+        </div>
+        <button id="close-upgrade-btn" class="p-2.5 rounded-xl elevated-pill hover:opacity-80">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-bold text-[var(--text-muted)]">Starter</div>
+            <div class="text-2xl font-extrabold mt-1">$0</div>
+            <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
+              <li>✅ Focus Flight Timer</li>
+              <li>✅ Join Public Study Rooms</li>
+              <li>✅ Up to 5 Tasks & 2 Notes</li>
+              <li>✅ 3 Daily AI Prompts</li>
+            </ul>
+          </div>
+          <button id="select-free-plan-btn" class="mt-6 w-full py-2.5 rounded-xl elevated-pill text-xs font-bold text-[var(--text-muted)]">Current Plan</button>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-indigo-500/20 to-purple-500/10 border-2 border-[var(--accent)] flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-4 pro-badge-grad text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Popular</span>
+          <div>
+            <div class="text-sm font-extrabold text-[var(--accent)]">KoraFocus Pro</div>
+            <div class="text-2xl font-extrabold mt-1">$4.99 <span class="text-xs font-normal text-[var(--text-muted)]">/mo</span></div>
+            <ul class="space-y-2 text-xs text-white font-medium mt-4">
+              <li>🔥 Unlimited Tasks & Notes</li>
+              <li>🏫 Host Unlimited Study Rooms</li>
+              <li>🤖 Unlimited AI Co-Pilot</li>
+              <li>🎧 All 4 Cabin Soundscapes</li>
+              <li>🌌 Scenic Sky Wallpapers</li>
+            </ul>
+          </div>
+          <button data-activate-plan="pro" class="activate-plan-btn mt-6 w-full py-3 rounded-xl accent-btn text-white text-xs font-extrabold cursor-pointer">
+            Upgrade to Pro
+          </button>
+        </div>
+
+        <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between border border-amber-400/30">
+          <div>
+            <div class="text-sm font-extrabold text-amber-300">Lifetime Founder</div>
+            <div class="text-2xl font-extrabold mt-1">$29 <span class="text-xs font-normal text-[var(--text-muted)]">once</span></div>
+            <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
+              <li>👑 Everything in Pro Forever</li>
+              <li>⚡ 2x XP Flight Multiplier</li>
+              <li>🏅 Gold Founder Profile Badge</li>
+            </ul>
+          </div>
+          <button data-activate-plan="lifetime" class="activate-plan-btn mt-6 w-full py-3 rounded-xl pro-badge-grad text-xs font-extrabold cursor-pointer">
+            Get Lifetime Pass
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       APPLICATION ENGINE
+  ========================================= -->
+  <script>
+    lucide.createIcons();
+
+    /* -----------------------------------------
+       1. STATE MANAGEMENT & DEFAULT DATA
+    ----------------------------------------- */
+    const STORAGE_KEY = 'korafocus_studio_v3_state';
+    const FREE_LIMITS = { maxTasks: 5, maxNotes: 2, maxDailyAiPrompts: 3 };
+
+    const DEFAULT_ROOMS = [
+      {
+        id: 'room-accra',
+        name: '🇬🇭 Accra Night Owls — Deep Work',
+        vibe: 'Silent accountability • 50/10 sprint cadence',
+        host: 'Kwame A.',
+        onlineCount: 42,
+        tag: 'Builders & Devs',
+        members: [
+          { name: 'Kwame A.', task: 'Building SaaS landing page', route: 'ACC → TYO', status: 'In Flight ✈️' },
+          { name: 'Ama K.', task: 'UI/UX Case Study', route: 'ACC → LON', status: 'In Flight ✈️' },
+          { name: 'Kojo M.', task: 'Data Structures Revision', route: 'ACC → NYC', status: 'Layover ☕' }
+        ],
+        checkins: [
+          { author: 'Kwame A.', text: 'Locking in for 2 straight flights on backend API!' },
+          { author: 'Ama K.', text: 'Finished wireframes, starting prototype now.' }
+        ]
+      },
+      {
+        id: 'room-tokyo',
+        name: '🇯🇵 Tokyo Midnight Library',
+        vibe: 'Rainy night ambience • Strict silent focus',
+        host: 'Kenji T.',
+        onlineCount: 64,
+        tag: 'Exam & Study',
+        members: [
+          { name: 'Kenji T.', task: 'Medical Board Prep', route: 'TYO → KEF', status: 'In Flight ✈️' },
+          { name: 'Sara L.', task: 'Calculus Problem Set', route: 'SIN → TYO', status: 'In Flight ✈️' },
+          { name: 'David O.', task: 'Thesis Literature Review', route: 'LOS → TYO', status: 'In Flight ✈️' }
+        ],
+        checkins: [
+          { author: 'Kenji T.', text: 'Welcome aboard! Keep mics muted and crush your goals.' }
+        ]
+      },
+      {
+        id: 'room-creators',
+        name: '🎨 Creators & Founders Cabin',
+        vibe: 'Chill lofi flow • Ship daily projects',
+        host: 'Elena R.',
+        onlineCount: 28,
+        tag: 'Startup & Design',
+        members: [
+          { name: 'Elena R.', task: 'Editing YouTube video', route: 'NYC → PAR', status: 'In Flight ✈️' },
+          { name: 'Tunde B.', task: 'Writing newsletter issue #14', route: 'LOS → DXB', status: 'In Flight ✈️' }
+        ],
+        checkins: [
+          { author: 'Elena R.', text: 'Goal: finish rough cut before landing in Paris!' }
+        ]
+      },
+      {
+        id: 'room-sprint',
+        name: '⚡ 25-Min Rapid Sprint Club',
+        vibe: 'Fast 25/5 Pomodoro cycles • Beat procrastination',
+        host: 'Nadia S.',
+        onlineCount: 14,
+        tag: 'Quick Momentum',
+        members: [
+          { name: 'Nadia S.', task: 'Clearing inbox & admin tasks', route: 'LON → CPT', status: 'In Flight ✈️' }
+        ],
+        checkins: [
+          { author: 'Nadia S.', text: 'Just start with one 25-min flight!' }
+        ]
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      user: null, // { name, email } when signed in
+      plan: 'free',
+      theme: 'obsidian',
+      scene: 'default',
+      flightOrigin: 'ACC|Accra|🇬🇭',
+      flightDestination: 'TYO|Tokyo|🇯🇵',
+      durations: { focus: 25, short: 5, long: 15 },
+      dailyGoal: 4,
+      xp: 0,
+      streak: 1,
+      lastActiveDate: new Date().toDateString(),
+      todayMinutes: 0,
+      todayPomos: 0,
+      aiPromptsUsedToday: 0,
+      activeTaskId: 't-1',
+      activeNoteId: 'n-1',
+      joinedRoomId: null,
+      customRooms: [],
+      mediaEmbedUrl: 'https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRwui0ExPn?utm_source=generator&theme=0',
+      tasks: [
+        { id: 't-1', title: 'Complete 1 focused flight on main project', priority: 'high', tag: 'Deep Work', estPomos: 2, completedPomos: 0, completed: false },
+        { id: 't-2', title: 'Review study notes & organize action items', priority: 'medium', tag: 'Study', estPomos: 1, completedPomos: 0, completed: false }
+      ],
+      notes: [
+        { id: 'n-1', title: 'Flight Log & Study Notes', content: '• Top priority today: Finish core deliverable before evening.\n• Keep phone in another room during flights.', updatedAt: Date.now() }
+      ]
+    };
+
+    let appState = loadState();
+
+    function isProUser() {
+      return appState.plan === 'pro' || appState.plan === 'lifetime';
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const today = new Date().toDateString();
+        if (parsed.lastActiveDate !== today) {
+          parsed.todayMinutes = 0;
+          parsed.todayPomos = 0;
+          parsed.aiPromptsUsedToday = 0;
+          parsed.lastActiveDate = today;
+          parsed.streak = (parsed.streak || 0) + 1;
+        }
+        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    /* -----------------------------------------
+       2. MULTI-PAGE NAVIGATION & SIDEBAR DRAWER
+    ----------------------------------------- */
+    const PAGE_TITLES = {
+      cockpit: 'Focus Cockpit',
+      rooms: 'Live Study Rooms',
+      planner: 'Tasks & Notes Studio',
+      ai: 'Kora AI Co-Pilot',
+      settings: 'Settings & Account'
+    };
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.page-view').forEach(sec => {
+        sec.classList.add('hidden');
+        sec.classList.remove('flex');
+      });
+
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('flex');
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-[var(--text-muted)]', !active);
+      });
+
+      document.getElementById('topbar-page-title').textContent = PAGE_TITLES[viewName] || 'KoraFocus Studio';
+      closeMobileSidebar();
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', () => navigateTo(el.dataset.nav));
+    });
+
+    const sidebarEl = document.getElementById('app-sidebar');
+    const sidebarBackdrop = document.getElementById('mobile-sidebar-backdrop');
+
+    function openMobileSidebar() {
+      sidebarEl.classList.remove('-translate-x-full');
+      sidebarBackdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebarEl.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    }
+
+    document.getElementById('open-mobile-sidebar').addEventListener('click', openMobileSidebar);
+    document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    /* -----------------------------------------
+       3. SIGN IN, CREATE ACCOUNT & LOG OUT ENGINE
+    ----------------------------------------- */
+    const authModal = document.getElementById('auth-modal');
+    let authMode = 'signin'; // 'signin' | 'signup'
+
+    function openAuthModal(mode = 'signin') {
+      authMode = mode;
+      const isSignup = mode === 'signup';
+      document.getElementById('auth-modal-title').textContent = isSignup ? 'Create Your Account' : 'Welcome Back';
+      document.getElementById('auth-name-field').classList.toggle('hidden', !isSignup);
+      document.getElementById('auth-submit-btn').textContent = isSignup ? 'Create Free Account' : 'Sign In to KoraFocus';
+
+      document.getElementById('auth-tab-signin').className = !isSignup
+        ? 'py-2 rounded-lg font-bold bg-white/15 text-white'
+        : 'py-2 rounded-lg font-semibold text-[var(--text-muted)]';
+      document.getElementById('auth-tab-signup').className = isSignup
+        ? 'py-2 rounded-lg font-bold bg-white/15 text-white'
+        : 'py-2 rounded-lg font-semibold text-[var(--text-muted)]';
+
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    function updateAccountUI() {
+      const user = appState.user;
+      const guestBox = document.getElementById('sidebar-guest-box');
+      const memberBox = document.getElementById('sidebar-member-box');
+      const topAuthLabel = document.getElementById('topbar-auth-label');
+      const greetingEl = document.getElementById('topbar-greeting');
+
+      const hrs = new Date().getHours();
+      const timeGreeting = hrs < 12 ? 'Good Morning' : hrs < 18 ? 'Good Afternoon' : 'Good Evening';
+
+      if (user) {
+        guestBox.classList.add('hidden');
+        memberBox.classList.remove('hidden');
+
+        const initial = (user.name || user.email || 'U').charAt(0).toUpperCase();
+        document.getElementById('sidebar-avatar').textContent = initial;
+        document.getElementById('sidebar-user-name').textContent = user.name;
+        document.getElementById('sidebar-user-email').textContent = user.email;
+        document.getElementById('sidebar-member-badge').textContent = isProUser() ? 'PRO' : 'FREE';
+
+        topAuthLabel.textContent = user.name.split(' ')[0];
+        greetingEl.textContent = `${timeGreeting}, ${user.name.split(' ')[0]} — Ready for takeoff`;
+
+        // Settings Profile Sync
+        document.getElementById('settings-avatar').textContent = initial;
+        document.getElementById('settings-profile-name').textContent = user.name;
+        document.getElementById('settings-profile-email').textContent = user.email;
+        document.getElementById('settings-name-input').value = user.name;
+        document.getElementById('settings-auth-action-btn').textContent = 'Log Out';
+      } else {
+        guestBox.classList.remove('hidden');
+        memberBox.classList.add('hidden');
+        topAuthLabel.textContent = 'Sign In';
+        greetingEl.textContent = `${timeGreeting}, Traveler — Sign in to save progress`;
+
+        document.getElementById('settings-avatar').textContent = 'G';
+        document.getElementById('settings-profile-name').textContent = 'Guest Traveler';
+        document.getElementById('settings-profile-email').textContent = 'Not signed in';
+        document.getElementById('settings-name-input').value = '';
+        document.getElementById('settings-auth-action-btn').textContent = 'Sign In / Create Account';
+      }
+    }
+
+    document.getElementById('sidebar-signin-btn').addEventListener('click', () => openAuthModal('signin'));
+    document.getElementById('close-auth-modal').addEventListener('click', closeAuthModal);
+    document.getElementById('auth-tab-signin').addEventListener('click', () => openAuthModal('signin'));
+    document.getElementById('auth-tab-signup').addEventListener('click', () => openAuthModal('signup'));
+
+    document.getElementById('topbar-auth-btn').addEventListener('click', () => {
+      if (appState.user) {
+        navigateTo('settings');
+      } else {
+        openAuthModal('signin');
+      }
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email-input').value.trim();
+      const rawName = document.getElementById('auth-name-input').value.trim();
+      if (!email) return;
+
+      const derivedName = rawName || email.split('@')[0].replace(/[._-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      appState.user = { name: derivedName, email };
+      saveState();
+      updateAccountUI();
+      renderStudyRooms();
+      closeAuthModal();
+      showToast(`👋 Welcome aboard, ${derivedName}!`);
+    });
+
+    function handleLogout() {
+      appState.user = null;
+      appState.joinedRoomId = null;
+      saveState();
+      updateAccountUI();
+      renderStudyRooms();
+      showToast('👋 Signed out safely.');
+    }
+
+    document.getElementById('sidebar-logout-btn').addEventListener('click', handleLogout);
+    document.getElementById('settings-auth-action-btn').addEventListener('click', () => {
+      if (appState.user) {
+        handleLogout();
+      } else {
+        openAuthModal('signin');
+      }
+    });
+
+    document.getElementById('profile-update-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!appState.user) {
+        openAuthModal('signup');
+        return;
+      }
+      const newName = document.getElementById('settings-name-input').value.trim();
+      if (!newName) return;
+      appState.user.name = newName;
+      saveState();
+      updateAccountUI();
+      renderStudyRooms();
+      showToast('✅ Profile name updated!');
+    });
+
+    /* -----------------------------------------
+       4. LIVE STUDY ROOMS ENGINE
+    ----------------------------------------- */
+    function getAllRooms() {
+      return [...(appState.customRooms || []), ...DEFAULT_ROOMS];
+    }
+
+    function renderStudyRooms() {
+      const grid = document.getElementById('study-rooms-grid');
+      const activePanel = document.getElementById('active-room-panel');
+      const topRoomName = document.getElementById('topbar-room-name');
+      const allRooms = getAllRooms();
+
+      const joinedRoom = allRooms.find(r => r.id === appState.joinedRoomId);
+
+      if (joinedRoom) {
+        activePanel.classList.remove('hidden');
+        document.getElementById('joined-room-title').textContent = joinedRoom.name;
+        document.getElementById('joined-room-vibe').textContent = joinedRoom.vibe;
+        topRoomName.textContent = joinedRoom.name.slice(0, 22) + (joinedRoom.name.length > 22 ? '...' : '');
+
+        // Render members including current user
+        const membersGrid = document.getElementById('room-members-grid');
+        const userName = appState.user ? `${appState.user.name} (You)` : 'Guest Traveler (You)';
+        const activeTask = appState.tasks.find(t => t.id === appState.activeTaskId && !t.completed)?.title || 'Focused Study Session';
+        const [oCode] = (appState.flightOrigin || 'ACC|Accra').split('|');
+        const [dCode] = (appState.flightDestination || 'TYO|Tokyo').split('|');
+
+        const displayMembers = [
+          { name: userName, task: activeTask, route: `${oCode} → ${dCode}`, status: isRunning ? 'In Flight ✈️' : 'Boarding Gate' },
+          ...joinedRoom.members
+        ];
+
+        membersGrid.innerHTML = displayMembers.map(m => `
+          <div class="p-3.5 rounded-2xl elevated-pill flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-white truncate">${escapeHTML(m.name)}</span>
+              <span class="text-[10px] font-mono-timer px-2 py-0.5 rounded bg-white/10 text-[var(--accent)] shrink-0">${escapeHTML(m.route)}</span>
+            </div>
+            <div class="text-xs text-[var(--text-muted)] truncate">🎯 ${escapeHTML(m.task)}</div>
+            <div class="text-[10px] font-bold text-emerald-400">${escapeHTML(m.status)}</div>
+          </div>
+        `).join('');
+
+        // Render Check-in Board
+        const feedEl = document.getElementById('room-checkin-feed');
+        feedEl.innerHTML = (joinedRoom.checkins || []).map(c => `
+          <div class="p-2.5 rounded-xl bg-white/5 border border-white/5">
+            <span class="font-bold text-[var(--accent)]">${escapeHTML(c.author)}:</span>
+            <span class="text-[var(--text-main)]">${escapeHTML(c.text)}</span>
+          </div>
+        `).join('');
+        feedEl.scrollTop = feedEl.scrollHeight;
+      } else {
+        activePanel.classList.add('hidden');
+        topRoomName.textContent = 'Solo Flight';
+      }
+
+      // Render Available Rooms Cards
+      grid.innerHTML = allRooms.map(room => {
+        const isCurrent = room.id === appState.joinedRoomId;
+        return `
+          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-white/20 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-[var(--accent)]">${escapeHTML(room.tag)}</span>
+                <span class="text-xs font-mono-timer text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  ${room.onlineCount + (isCurrent ? 1 : 0)} online
+                </span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">${escapeHTML(room.name)}</h3>
+              <p class="text-xs text-[var(--text-muted)] mt-1">${escapeHTML(room.vibe)}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-[var(--text-muted)]">Host: <strong class="text-white">${escapeHTML(room.host)}</strong></span>
+              <button data-join-room="${room.id}" class="px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                isCurrent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'accent-btn text-white'
+              }">
+                ${isCurrent ? '✓ Seated Inside' : 'Join Room'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-join-room]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.joinedRoomId = btn.dataset.joinRoom;
+          saveState();
+          renderStudyRooms();
+          showToast('🎧 Entered Study Room! Start a flight anytime.');
+        });
+      });
+    }
+
+    document.getElementById('leave-room-btn').addEventListener('click', () => {
+      appState.joinedRoomId = null;
+      saveState();
+      renderStudyRooms();
+      showToast('Left study room.');
+    });
+
+    document.getElementById('room-checkin-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('room-checkin-input');
+      const msg = input.value.trim();
+      if (!msg || !appState.joinedRoomId) return;
+
+      const room = getAllRooms().find(r => r.id === appState.joinedRoomId);
+      if (room) {
+        const author = appState.user ? appState.user.name : 'Guest Traveler';
+        room.checkins.push({ author, text: msg });
+        input.value = '';
+        saveState();
+        renderStudyRooms();
+      }
+    });
+
+    // Create Room Modal
+    const createRoomModal = document.getElementById('create-room-modal');
+    document.getElementById('open-create-room-btn').addEventListener('click', () => {
+      createRoomModal.classList.remove('hidden');
+      createRoomModal.classList.add('flex');
+    });
+    document.getElementById('close-create-room-btn').addEventListener('click', () => {
+      createRoomModal.classList.add('hidden');
+      createRoomModal.classList.remove('flex');
+    });
+    document.getElementById('create-room-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('new-room-name').value.trim();
+      const vibe = document.getElementById('new-room-vibe').value;
+      if (!name) return;
+
+      const newRoom = {
+        id: 'custom-room-' + Date.now(),
+        name: '🛫 ' + name,
+        vibe,
+        host: appState.user ? appState.user.name : 'You',
+        onlineCount: 1,
+        tag: 'Custom Cabin',
+        members: [],
+        checkins: [{ author: 'System', text: 'Room is live! Share your focus goal below.' }]
+      };
+      appState.customRooms = [newRoom, ...(appState.customRooms || [])];
+      appState.joinedRoomId = newRoom.id;
+      saveState();
+      renderStudyRooms();
+      createRoomModal.classList.add('hidden');
+      createRoomModal.classList.remove('flex');
+      document.getElementById('new-room-name').value = '';
+      showToast('🎉 Custom Study Room launched!');
+    });
+
+    /* -----------------------------------------
+       5. FLIGHT TIMER & ANIMATION ENGINE
+    ----------------------------------------- */
+    let currentMode = 'focus';
+    let totalSeconds = appState.durations.focus * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let isRunning = false;
+    let completedFocusInCycle = 0;
+
+    const timerDisplay = document.getElementById('timer-display');
+    const toggleBtn = document.getElementById('toggle-timer-btn');
+    const toggleIconWrap = document.getElementById('toggle-timer-icon-wrap');
+    const toggleLabel = document.getElementById('toggle-timer-label');
+    const statusBadge = document.getElementById('timer-status-badge');
+    const flightSkyStage = document.getElementById('flight-sky-stage');
+    const flightBasePath = document.getElementById('flight-base-path');
+    const flightProgressPath = document.getElementById('flight-progress-path');
+    const airplaneMarker = document.getElementById('airplane-marker');
+    const originSelect = document.getElementById('flight-origin');
+    const destSelect = document.getElementById('flight-destination');
+
+    function updateFlightRouteLabels() {
+      const [oCode, oName, oFlag] = (appState.flightOrigin || 'ACC|Accra|🇬🇭').split('|');
+      const [dCode, dName, dFlag] = (appState.flightDestination || 'TYO|Tokyo|🇯🇵').split('|');
+
+      document.getElementById('svg-origin-code').textContent = oCode;
+      document.getElementById('svg-dest-code').textContent = dCode;
+      document.getElementById('flight-route-subtitle').textContent = `${oFlag} ${oName} ✈️ ${dFlag} ${dName}`;
+      const km = (oCode.charCodeAt(0) * 115 + dCode.charCodeAt(1) * 48).toLocaleString();
+      document.getElementById('flight-distance-badge').textContent = `${km} km • Direct Flight`;
+    }
+
+    function updateAirplaneAlongArc(progressFraction) {
+      if (!flightBasePath || !airplaneMarker) return;
+      const clamped = Math.max(0, Math.min(1, progressFraction));
+      const pathLen = flightBasePath.getTotalLength();
+
+      flightProgressPath.style.strokeDasharray = pathLen;
+      flightProgressPath.style.strokeDashoffset = pathLen * (1 - clamped);
+
+      const pt = flightBasePath.getPointAtLength(pathLen * clamped);
+      const aheadPt = flightBasePath.getPointAtLength(Math.min(pathLen, pathLen * clamped + 2));
+      const angleDeg = Math.atan2(aheadPt.y - pt.y, aheadPt.x - pt.x) * (180 / Math.PI);
+
+      airplaneMarker.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)}) rotate(${angleDeg.toFixed(1)})`);
+
+      const pct = Math.round(clamped * 100);
+      const altitude = Math.round(Math.sin(clamped * Math.PI) * 36000);
+      document.getElementById('flight-pct-readout').textContent = `${pct}%`;
+      document.getElementById('flight-alt-readout').textContent = pct === 100 ? 'LANDED 🛬' : `ALT ${altitude.toLocaleString()} ft`;
+    }
+
+    function setToggleIcon(iconName) {
+      toggleIconWrap.innerHTML = `<i data-lucide="${iconName}" class="w-5 h-5 fill-current"></i>`;
+      lucide.createIcons();
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatTime(remainingSeconds);
+      timerDisplay.textContent = formatted;
+      document.getElementById('nav-flight-pill').textContent = formatted;
+
+      const [, oName] = (appState.flightOrigin || 'ACC|Accra|🇬🇭').split('|');
+      const [, dName] = (appState.flightDestination || 'TYO|Tokyo|🇯🇵').split('|');
+      document.title = isRunning ? `✈️ ${formatted} (${oName} → ${dName})` : 'KoraFocus Studio — Focus Flights & Study Rooms';
+
+      const elapsedFraction = totalSeconds > 0 ? 1 - remainingSeconds / totalSeconds : 0;
+      updateAirplaneAlongArc(elapsedFraction);
+
+      const mult = appState.plan === 'lifetime' ? 2 : 1;
+      document.getElementById('xp-reward-preview').textContent = currentMode === 'focus' ? `+${appState.durations.focus * mult} XP` : `+${5 * mult} XP Rest`;
+    }
+
+    function switchMode(mode) {
+      pauseTimer();
+      currentMode = mode;
+      totalSeconds = appState.durations[mode] * 60;
+      remainingSeconds = totalSeconds;
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('shadow', active);
+        btn.classList.toggle('text-[var(--text-muted)]', !active);
+      });
+
+      const statusMap = { focus: 'Boarding Gate', short: 'Airport Lounge', long: 'Layover Rest' };
+      statusBadge.textContent = statusMap[mode];
+      toggleLabel.textContent = mode === 'focus' ? 'Take Off ✈️' : 'Start Break';
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      audioEngine.init();
+      isRunning = true;
+      flightSkyStage.classList.remove('flight-paused');
+      statusBadge.textContent = currentMode === 'focus' ? 'In Flight ✈️' : 'Layover Lounge ☕';
+      toggleLabel.textContent = 'Hold Flight';
+      setToggleIcon('pause');
+      renderStudyRooms();
+
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          handleSessionComplete();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      flightSkyStage.classList.add('flight-paused');
+      toggleLabel.textContent = currentMode === 'focus' ? 'Resume Flight' : 'Resume Break';
+      setToggleIcon('play');
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      statusBadge.textContent = currentMode === 'focus' ? 'Boarding Gate' : 'Airport Lounge';
+      toggleLabel.textContent = currentMode === 'focus' ? 'Take Off ✈️' : 'Start Break';
+      updateTimerUI();
+    }
+
+    function handleSessionComplete() {
+      pauseTimer();
+      audioEngine.playChime('complete');
+      triggerConfetti();
+      const [, dName, dFlag] = (appState.flightDestination || 'TYO|Tokyo|🇯🇵').split('|');
+
+      if (currentMode === 'focus') {
+        const minsEarned = appState.durations.focus;
+        appState.todayMinutes += minsEarned;
+        appState.todayPomos += 1;
+        completedFocusInCycle += 1;
+        const gained = awardXP(minsEarned);
+
+        if (appState.activeTaskId) {
+          const task = appState.tasks.find(t => t.id === appState.activeTaskId);
+          if (task) {
+            task.completedPomos += 1;
+            showToast(`🛬 Landed in ${dFlag} ${dName}! +1 🍅 on "${task.title}" (+${gained} XP)`);
+          }
+        } else {
+          showToast(`🛬 Landed in ${dFlag} ${dName}! +${gained} XP earned.`);
+        }
+
+        document.getElementById('session-counter').textContent = completedFocusInCycle + 1;
+        saveState();
+        renderTasks();
+        renderGamificationUI();
+        switchMode(completedFocusInCycle % 4 === 0 ? 'long' : 'short');
+      } else {
+        const gained = awardXP(5);
+        showToast(`☕ Layover complete! (+${gained} XP)`);
+        saveState();
+        renderGamificationUI();
+        switchMode('focus');
+      }
+    }
+
+    originSelect.addEventListener('change', (e) => {
+      appState.flightOrigin = e.target.value;
+      saveState();
+      updateFlightRouteLabels();
+      updateTimerUI();
+      renderStudyRooms();
+    });
+    destSelect.addEventListener('change', (e) => {
+      appState.flightDestination = e.target.value;
+      saveState();
+      updateFlightRouteLabels();
+      updateTimerUI();
+      renderStudyRooms();
+    });
+    document.getElementById('swap-route-btn').addEventListener('click', () => {
+      const temp = appState.flightOrigin;
+      appState.flightOrigin = appState.flightDestination;
+      appState.flightDestination = temp;
+      originSelect.value = appState.flightOrigin;
+      destSelect.value = appState.flightDestination;
+      saveState();
+      updateFlightRouteLabels();
+      updateTimerUI();
+    });
+
+    toggleBtn.addEventListener('click', () => (isRunning ? pauseTimer() : startTimer()));
+    document.getElementById('reset-timer-btn').addEventListener('click', resetTimer);
+    document.getElementById('skip-timer-btn').addEventListener('click', handleSessionComplete);
+    document.querySelectorAll('.mode-tab').forEach(btn => btn.addEventListener('click', () => switchMode(btn.dataset.mode)));
+
+    /* -----------------------------------------
+       6. WEB AUDIO SOUNDSCAPES
+    ----------------------------------------- */
+    class FocusAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isMuted = false;
+        this.channels = {};
+        this.volumes = { rain: 0, brown: 0, wind: 0, pad: 0 };
+      }
+      init() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          return;
+        }
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioContext();
+        const bufferSize = this.ctx.sampleRate * 2;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 3.5;
+        }
+        this.channels.rain = this.createNoiseChannel(noiseBuffer, 'bandpass', 1100, 0.7);
+        this.channels.brown = this.createNoiseChannel(noiseBuffer, 'lowpass', 240, 1.0);
+        this.channels.wind = this.createNoiseChannel(noiseBuffer, 'bandpass', 480, 2.2);
+        this.channels.pad = this.createPadChannel();
+      }
+      createNoiseChannel(buffer, filterType, freq, Q) {
+        const source = this.ctx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = filterType;
+        filter.frequency.value = freq;
+        filter.Q.value = Q;
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        source.start();
+        return gain;
+      }
+      createPadChannel() {
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.value = 174;
+        osc2.frequency.value = 178;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 320;
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc1.start();
+        osc2.start();
+        return gain;
+      }
+      setVolume(channel, percent) {
+        this.init();
+        this.volumes[channel] = percent;
+        const gainNode = this.channels[channel];
+        if (!gainNode) return;
+        const normalized = this.isMuted ? 0 : (percent / 100) * (channel === 'pad' ? 0.14 : 0.35);
+        gainNode.gain.setTargetAtTime(normalized, this.ctx.currentTime, 0.08);
+      }
+      toggleMute() {
+        this.init();
+        this.isMuted = !this.isMuted;
+        Object.keys(this.volumes).forEach(ch => this.setVolume(ch, this.volumes[ch]));
+        return this.isMuted;
+      }
+      playChime() {
+        this.init();
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.65);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.7);
+        });
+      }
+    }
+
+    const audioEngine = new FocusAudioEngine();
+
+    document.querySelectorAll('.sound-slider').forEach(slider => {
+      slider.addEventListener('input', (e) => {
+        const ch = e.target.dataset.channel;
+        if (e.target.dataset.proFeature && !isProUser()) {
+          e.target.value = 0;
+          openUpgradeModal('Forest Breeze & Alpha Wave Binaural Pad are Pro soundscapes.');
+          return;
+        }
+        const val = parseInt(e.target.value, 10);
+        document.getElementById(`vol-${ch}-val`).textContent = `${val}%`;
+        audioEngine.setVolume(ch, val);
+      });
+    });
+
+    document.getElementById('mute-all-audio-btn').addEventListener('click', () => {
+      const muted = audioEngine.toggleMute();
+      const btn = document.getElementById('mute-all-audio-btn');
+      btn.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i><span>${muted ? 'Muted' : 'Active'}</span>`;
+      lucide.createIcons();
+    });
+
+    /* -----------------------------------------
+       6B. SPOTIFY & YOUTUBE MEDIA CONNECTOR
+    ----------------------------------------- */
+    function parseMediaToEmbedUrl(rawUrl) {
+      try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.toLowerCase();
+
+        // Spotify track, playlist, album, episode, or show
+        if (host.includes('spotify.com')) {
+          const cleanPath = url.pathname.replace(/^\/intl-[a-z]{2}/, '');
+          if (cleanPath.startsWith('/embed/')) {
+            return `https://open.spotify.com${cleanPath}?utm_source=generator&theme=0`;
+          }
+          return `https://open.spotify.com/embed${cleanPath}?utm_source=generator&theme=0`;
+        }
+
+        // YouTube standard, short youtu.be, live, or playlist URLs
+        if (host.includes('youtube.com') || host.includes('youtu.be')) {
+          let videoId = '';
+          const listId = url.searchParams.get('list');
+
+          if (host.includes('youtu.be')) {
+            videoId = url.pathname.slice(1).split('/')[0];
+          } else if (url.pathname.startsWith('/live/')) {
+            videoId = url.pathname.split('/live/')[1]?.split('/')[0];
+          } else if (url.pathname.startsWith('/shorts/')) {
+            videoId = url.pathname.split('/shorts/')[1]?.split('/')[0];
+          } else {
+            videoId = url.searchParams.get('v') || '';
+          }
+
+          if (videoId) {
+            return `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+          }
+          if (listId) {
+            return `https://www.youtube.com/embed/videoseries?list=${listId}&autoplay=1`;
+          }
+        }
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    function loadMediaPlayerUrl(rawUrl, silent = false) {
+      const embedUrl = parseMediaToEmbedUrl(rawUrl);
+      if (!embedUrl) {
+        showToast('⚠️ Please paste a valid Spotify or YouTube link.');
+        return false;
+      }
+      const iframe = document.getElementById('media-player-iframe');
+      iframe.src = embedUrl;
+      iframe.height = embedUrl.includes('youtube.com') ? '200' : '152';
+      appState.mediaEmbedUrl = embedUrl;
+      saveState();
+      if (!silent) {
+        const service = embedUrl.includes('spotify.com') ? 'Spotify' : 'YouTube';
+        showToast(`🎵 Loaded your ${service} audio in the cabin!`);
+      }
+      return true;
+    }
+
+    document.getElementById('media-link-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('media-url-input');
+      if (loadMediaPlayerUrl(input.value)) {
+        input.value = '';
+      }
+    });
+
+    document.querySelectorAll('.media-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => loadMediaPlayerUrl(btn.dataset.mediaPreset));
+    });
+
+    document.getElementById('connect-spotify-quick-btn').addEventListener('click', () => {
+      navigateTo('cockpit');
+      const input = document.getElementById('media-url-input');
+      input.placeholder = 'Paste your Spotify playlist or song link here...';
+      input.focus();
+    });
+
+    document.getElementById('connect-youtube-quick-btn').addEventListener('click', () => {
+      navigateTo('cockpit');
+      const input = document.getElementById('media-url-input');
+      input.placeholder = 'Paste your YouTube song or lofi stream link here...';
+      input.focus();
+    });
+
+    /* -----------------------------------------
+       7. TASKS & NOTES WORKSPACE
+    ----------------------------------------- */
+    let currentFilter = 'all';
+    let estPomoInput = 2;
+
+    function renderTasks() {
+      const listEl = document.getElementById('task-list');
+      listEl.innerHTML = '';
+      const filtered = appState.tasks.filter(t => currentFilter === 'active' ? !t.completed : currentFilter === 'completed' ? t.completed : true);
+      const remainingCount = appState.tasks.filter(t => !t.completed).length;
+
+      document.getElementById('remaining-tasks-label').textContent = `${remainingCount} task${remainingCount === 1 ? '' : 's'} remaining`;
+      document.getElementById('nav-tasks-count').textContent = remainingCount;
+      updatePlanUI();
+
+      // Update Cockpit Active Mission Banner
+      const activeTask = appState.tasks.find(t => t.id === appState.activeTaskId && !t.completed);
+      const activeTitleEl = document.getElementById('active-task-title');
+      const activeBadgeEl = document.getElementById('active-task-pomo-badge');
+      if (activeTask) {
+        activeTitleEl.textContent = activeTask.title;
+        activeBadgeEl.textContent = `${activeTask.completedPomos}/${activeTask.estPomos} 🍅`;
+        activeBadgeEl.classList.remove('hidden');
+      } else {
+        activeTitleEl.textContent = 'Select a task in Tasks & Notes';
+        activeBadgeEl.classList.add('hidden');
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-12 text-xs text-[var(--text-muted)]">No tasks in this view yet.</div>`;
+        return;
+      }
+
+      filtered.forEach(task => {
+        const isSelected = task.id === appState.activeTaskId && !task.completed;
+        const item = document.createElement('div');
+        item.className = `p-3.5 rounded-2xl elevated-pill flex items-center justify-between gap-3 cursor-pointer transition ${
+          isSelected ? 'ring-2 ring-[var(--accent)] bg-white/[0.08]' : ''
+        } ${task.completed ? 'opacity-55' : ''}`;
+
+        item.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <button type="button" data-action="toggle" data-id="${task.id}" class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${
+              task.completed ? 'bg-[var(--accent)] border-[var(--accent)] text-black' : 'border-white/25'
+            }">
+              ${task.completed ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-semibold truncate ${task.completed ? 'line-through text-[var(--text-muted)]' : ''}">${escapeHTML(task.title)}</div>
+              <div class="flex items-center gap-2 mt-1 text-[11px] text-[var(--text-muted)]">
+                <span>${escapeHTML(task.tag)}</span>
+                <span>•</span>
+                <span class="font-mono-timer">${task.completedPomos}/${task.estPomos} 🍅</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" data-action="delete" data-id="${task.id}" class="p-2 text-[var(--text-muted)] hover:text-rose-400">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        `;
+
+        item.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (btn) {
+            e.stopPropagation();
+            if (btn.dataset.action === 'toggle') {
+              task.completed = !task.completed;
+              if (task.completed) {
+                awardXP(15);
+                triggerConfetti();
+                showToast('✅ Task completed! +15 XP');
+              }
+            } else if (btn.dataset.action === 'delete') {
+              appState.tasks = appState.tasks.filter(t => t.id !== task.id);
+            }
+            saveState();
+            renderTasks();
+            renderGamificationUI();
+            return;
+          }
+          if (!task.completed) {
+            appState.activeTaskId = task.id;
+            saveState();
+            renderTasks();
+            renderStudyRooms();
+            showToast(`🎯 Locked onto: "${task.title}"`);
+          }
+        });
+
+        listEl.appendChild(item);
+      });
+      lucide.createIcons();
+    }
+
+    function addTaskItem(title, priority = 'medium', tag = 'Deep Work', estPomos = 2) {
+      if (!isProUser() && appState.tasks.length >= FREE_LIMITS.maxTasks) {
+        openUpgradeModal(`Starter plan allows up to ${FREE_LIMITS.maxTasks} tasks. Upgrade to Pro for unlimited tasks!`);
+        return false;
+      }
+      const t = { id: 't-' + Date.now(), title, priority, tag, estPomos, completedPomos: 0, completed: false };
+      appState.tasks.unshift(t);
+      if (!appState.activeTaskId) appState.activeTaskId = t.id;
+      saveState();
+      renderTasks();
+      return true;
+    }
+
+    document.getElementById('dec-est-pomo').addEventListener('click', () => {
+      estPomoInput = Math.max(1, estPomoInput - 1);
+      document.getElementById('est-pomo-display').textContent = estPomoInput;
+    });
+    document.getElementById('inc-est-pomo').addEventListener('click', () => {
+      estPomoInput = Math.min(10, estPomoInput + 1);
+      document.getElementById('est-pomo-display').textContent = estPomoInput;
+    });
+    document.getElementById('add-task-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('new-task-input');
+      if (!input.value.trim()) return;
+      if (addTaskItem(input.value.trim(), document.getElementById('new-task-priority').value, document.getElementById('new-task-tag').value, estPomoInput)) {
+        input.value = '';
+        showToast('✨ Task added');
+      }
+    });
+    document.querySelectorAll('.task-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.task-filter-btn').forEach(b => {
+          const active = b.dataset.filter === currentFilter;
+          b.classList.toggle('bg-white/15', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('font-bold', active);
+          b.classList.toggle('text-[var(--text-muted)]', !active);
+        });
+        renderTasks();
+      });
+    });
+    document.getElementById('clear-completed-btn').addEventListener('click', () => {
+      appState.tasks = appState.tasks.filter(t => !t.completed);
+      saveState();
+      renderTasks();
+    });
+
+    // Notes Logic
+    function renderNotes() {
+      const tabsBar = document.getElementById('notes-tabs-bar');
+      if (appState.notes.length === 0) {
+        appState.notes.push({ id: 'n-' + Date.now(), title: 'Untitled Note', content: '', updatedAt: Date.now() });
+      }
+      let activeNote = appState.notes.find(n => n.id === appState.activeNoteId) || appState.notes[0];
+      appState.activeNoteId = activeNote.id;
+
+      tabsBar.innerHTML = '';
+      appState.notes.forEach(note => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ${
+          note.id === activeNote.id ? 'bg-[var(--accent)] text-black' : 'elevated-pill text-[var(--text-muted)] hover:text-white'
+        }`;
+        btn.textContent = note.title || 'Untitled';
+        btn.addEventListener('click', () => {
+          appState.activeNoteId = note.id;
+          saveState();
+          renderNotes();
+        });
+        tabsBar.appendChild(btn);
+      });
+
+      document.getElementById('note-title-input').value = activeNote.title;
+      document.getElementById('note-content-input').value = activeNote.content;
+      const words = activeNote.content.trim() ? activeNote.content.trim().split(/\s+/).length : 0;
+      document.getElementById('note-word-count').textContent = `${words} words • Auto-saved`;
+      updatePlanUI();
+    }
+
+    document.getElementById('note-title-input').addEventListener('input', (e) => {
+      const note = appState.notes.find(n => n.id === appState.activeNoteId);
+      if (note) {
+        note.title = e.target.value;
+        saveState();
+        const activeTab = document.querySelector('#notes-tabs-bar button.text-black');
+        if (activeTab) activeTab.textContent = note.title || 'Untitled';
+      }
+    });
+    document.getElementById('note-content-input').addEventListener('input', (e) => {
+      const note = appState.notes.find(n => n.id === appState.activeNoteId);
+      if (note) {
+        note.content = e.target.value;
+        const words = note.content.trim() ? note.content.trim().split(/\s+/).length : 0;
+        document.getElementById('note-word-count').textContent = `${words} words • Auto-saved`;
+        saveState();
+      }
+    });
+    document.getElementById('new-note-btn').addEventListener('click', () => {
+      if (!isProUser() && appState.notes.length >= FREE_LIMITS.maxNotes) {
+        openUpgradeModal(`Starter plan allows up to ${FREE_LIMITS.maxNotes} notes. Upgrade to Pro for unlimited notebooks!`);
+        return;
+      }
+      const n = { id: 'n-' + Date.now(), title: `Note #${appState.notes.length + 1}`, content: '', updatedAt: Date.now() };
+      appState.notes.unshift(n);
+      appState.activeNoteId = n.id;
+      saveState();
+      renderNotes();
+    });
+    document.getElementById('delete-note-btn').addEventListener('click', () => {
+      appState.notes = appState.notes.filter(n => n.id !== appState.activeNoteId);
+      appState.activeNoteId = appState.notes[0]?.id || null;
+      saveState();
+      renderNotes();
+    });
+    document.getElementById('export-note-btn').addEventListener('click', () => {
+      if (!isProUser()) {
+        openUpgradeModal('Markdown export is a Pro feature.');
+        return;
+      }
+      const note = appState.notes.find(n => n.id === appState.activeNoteId);
+      if (!note) return;
+      const blob = new Blob([`# ${note.title}\n\n${note.content}`], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${(note.title || 'note').toLowerCase().replace(/\s+/g, '-')}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+    document.getElementById('send-note-to-ai-btn').addEventListener('click', () => {
+      const note = appState.notes.find(n => n.id === appState.activeNoteId);
+      if (!note?.content?.trim()) return showToast('Write something in your note first!');
+      navigateTo('ai');
+      handleAiSubmit(`Summarize this note and extract 3 actionable Pomodoro tasks:\n\n"${note.content}"`);
+    });
+
+    /* -----------------------------------------
+       8. TOP-NOTCH GEMINI AI ASSISTANT (GENERAL Q&A + SEARCH + TASKS)
+    ----------------------------------------- */
+    const aiChatFeed = document.getElementById('ai-chat-feed');
+    let aiConversationHistory = [];
+
+    function formatAiMarkdown(rawText) {
+      // Escape HTML first for safety, then format code blocks, bold, inline code, and bullet lists
+      let safe = escapeHTML(rawText);
+      safe = safe.replace(/```([\w]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        return `<pre class="my-2 p-3 rounded-xl bg-black/60 border border-white/10 font-mono-timer text-xs overflow-x-auto text-emerald-300"><code>${code.trim()}</code></pre>`;
+      });
+      safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/50 font-mono-timer text-xs text-amber-300">$1</code>');
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-bold">$1</strong>');
+      return safe;
+    }
+
+    function appendAiMessage(role, rawText, suggestedTasks = [], sources = []) {
+      const wrapper = document.createElement('div');
+      wrapper.className = `p-4 rounded-2xl ${role === 'user' ? 'bg-[var(--accent)]/20 border border-[var(--accent)]/40 ml-8' : 'bg-white/5 border border-white/10 mr-4'}`;
+
+      let sourcesHtml = '';
+      if (sources.length > 0) {
+        sourcesHtml = `
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] mr-1">Sources:</span>
+            ${sources.slice(0, 4).map(s => `
+              <a href="${escapeHTML(s.uri)}" target="_blank" rel="noopener noreferrer" class="text-[10px] px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/20 text-[var(--accent)] truncate max-w-[180px]">
+                🔗 ${escapeHTML(s.title)}
+              </a>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      let tasksHtml = '';
+      if (suggestedTasks.length > 0) {
+        tasksHtml = `
+          <div class="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
+            <div class="text-[11px] font-bold text-[var(--accent)] uppercase">Optional Action Plan — Add to Tasks:</div>
+            ${suggestedTasks.map((t, i) => `
+              <button type="button" data-ai-idx="${i}" class="ai-add-task-btn text-left p-2.5 rounded-xl bg-black/35 hover:bg-black/55 border border-white/10 text-xs flex items-center justify-between gap-2 cursor-pointer">
+                <span class="truncate font-semibold">+ ${escapeHTML(t.title)} (${t.estPomos || 1} 🍅)</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-[var(--accent)] text-black font-bold">Add</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      const formattedBody = role === 'user' ? escapeHTML(rawText) : formatAiMarkdown(rawText);
+
+      wrapper.innerHTML = `
+        <div class="text-[11px] font-bold ${role === 'user' ? 'text-white' : 'text-[var(--accent)]'} mb-1.5">
+          ${role === 'user' ? 'You' : '✨ Kora AI'}
+        </div>
+        <div class="text-xs sm:text-sm leading-relaxed whitespace-pre-line">${formattedBody}</div>
+        ${sourcesHtml}
+        ${tasksHtml}
+      `;
+
+      wrapper.querySelectorAll('.ai-add-task-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = suggestedTasks[parseInt(btn.dataset.aiIdx, 10)];
+          if (t && addTaskItem(t.title, t.priority || 'medium', t.tag || 'Deep Work', t.estPomos || 1)) {
+            btn.innerHTML = `<span class="text-emerald-400 font-bold">✅ Added to Planner!</span>`;
+            btn.disabled = true;
+          }
+        });
+      });
+
+      aiChatFeed.appendChild(wrapper);
+      aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
+    }
+
+    async function callGeminiWithBackoff(url, payload, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) return res.json();
+        if (attempt === maxRetries) throw new Error('API request failed');
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+    }
+
+    async function handleAiSubmit(promptText) {
+      if (!isProUser() && appState.aiPromptsUsedToday >= FREE_LIMITS.maxDailyAiPrompts) {
+        openUpgradeModal(`You've used all ${FREE_LIMITS.maxDailyAiPrompts} free daily AI prompts.`);
+        return;
+      }
+
+      appendAiMessage('user', promptText);
+      aiConversationHistory.push({ role: 'user', parts: [{ text: promptText }] });
+
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'p-4 rounded-2xl bg-white/5 text-xs text-[var(--accent)] animate-pulse';
+      loadingDiv.textContent = '✨ Kora AI is thinking & checking live knowledge...';
+      aiChatFeed.appendChild(loadingDiv);
+      aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const systemInstructionText = [
+          "You are Kora AI, an elite, intelligent, friendly general-purpose AI assistant built into KoraFocus Studio.",
+          "Answer EVERY type of question thoroughly, clearly, and accurately—whether it is coding, mathematics, science, writing, business strategy, exam tutoring, or current real-world news via Google Search.",
+          "Use clear structure, concise paragraphs, bullet points, or clean code blocks when helpful.",
+          "ONLY if the user is asking to plan a project, study for an exam, beat procrastination, or organize tasks, append a final block at the very end of your response in this exact format:",
+          "<TASKS_JSON>[{\"title\":\"Task name\",\"priority\":\"high\",\"tag\":\"Deep Work\",\"estPomos\":2}]</TASKS_JSON>",
+          "For general knowledge, coding, or factual questions, simply give a brilliant, complete answer without forcing tasks."
+        ].join(" ");
+
+        const payload = {
+          contents: aiConversationHistory.slice(-10),
+          tools: [{ google_search: {} }],
+          systemInstruction: { parts: [{ text: systemInstructionText }] }
+        };
+
+        const data = await callGeminiWithBackoff(apiUrl, payload);
+        const candidate = data?.candidates?.[0];
+        let fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || "I couldn't generate a response right now. Please try again!";
+
+        // Extract optional <TASKS_JSON> block if AI included actionable tasks
+        let suggestedTasks = [];
+        const taskMatch = fullText.match(/<TASKS_JSON>([\s\S]*?)<\/TASKS_JSON>/);
+        if (taskMatch) {
+          try {
+            suggestedTasks = JSON.parse(taskMatch[1].trim());
+          } catch (e) {}
+          fullText = fullText.replace(/<TASKS_JSON>[\s\S]*?<\/TASKS_JSON>/, '').trim();
+        }
+
+        // Extract Google Search grounding sources if present
+        let sources = [];
+        const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+        sources = attributions
+          .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+          .filter(s => s.uri && s.title);
+
+        loadingDiv.remove();
+        aiConversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
+
+        appState.aiPromptsUsedToday += 1;
+        saveState();
+        updatePlanUI();
+        appendAiMessage('ai', fullText, suggestedTasks, sources);
+      } catch (err) {
+        loadingDiv.remove();
+        appendAiMessage('ai', "I ran into a temporary connection hiccup reaching the AI server. Please check your internet connection and try asking again!");
+      }
+    }
+
+    document.getElementById('clear-ai-chat-btn').addEventListener('click', () => {
+      aiConversationHistory = [];
+      aiChatFeed.innerHTML = `
+        <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+          <div class="text-xs font-bold text-[var(--accent)] mb-1">✨ Kora AI • Fresh Conversation</div>
+          <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+            Ready for any question—coding, research, writing, math, or planning your next study sprint!
+          </p>
+        </div>
+      `;
+    });
+
+    document.getElementById('ai-prompt-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('ai-prompt-input');
+      if (!input.value.trim()) return;
+      const val = input.value.trim();
+      input.value = '';
+      handleAiSubmit(val);
+    });
+    document.querySelectorAll('.ai-preset-btn').forEach(btn => btn.addEventListener('click', () => handleAiSubmit(btn.dataset.aiPreset)));
+
+    /* -----------------------------------------
+       9. SETTINGS, UPGRADES, XP & UTILITIES
+    ----------------------------------------- */
+    const upgradeModal = document.getElementById('upgrade-modal');
+    function openUpgradeModal(reason = '') {
+      if (reason) document.getElementById('upgrade-trigger-reason').textContent = reason;
+      upgradeModal.classList.remove('hidden');
+      upgradeModal.classList.add('flex');
+    }
+    function closeUpgradeModal() {
+      upgradeModal.classList.add('hidden');
+      upgradeModal.classList.remove('flex');
+    }
+
+    function updatePlanUI() {
+      const pro = isProUser();
+      document.getElementById('sidebar-plan-text').textContent = pro ? 'Pro Studio Active' : 'Upgrade to Pro';
+      document.getElementById('settings-plan-badge').textContent = pro ? (appState.plan === 'lifetime' ? 'Founder 👑' : 'Pro ✨') : 'Free Plan';
+      document.querySelectorAll('.pro-lock-tag').forEach(tag => (tag.style.display = pro ? 'none' : 'inline-block'));
+
+      document.getElementById('task-limit-badge').textContent = pro ? `${appState.tasks.length} Tasks` : `${appState.tasks.length} / ${FREE_LIMITS.maxTasks} Free`;
+      document.getElementById('notes-limit-badge').textContent = pro ? `${appState.notes.length} Notes` : `${appState.notes.length} / ${FREE_LIMITS.maxNotes} Free`;
+      const left = Math.max(0, FREE_LIMITS.maxDailyAiPrompts - appState.aiPromptsUsedToday);
+      document.getElementById('ai-credits-badge').textContent = pro ? 'Unlimited AI ⚡' : `${left} / ${FREE_LIMITS.maxDailyAiPrompts} Free Prompts Left`;
+      updateAccountUI();
+    }
+
+    document.getElementById('sidebar-upgrade-btn').addEventListener('click', () => openUpgradeModal());
+    document.getElementById('settings-upgrade-btn').addEventListener('click', () => openUpgradeModal());
+    document.getElementById('close-upgrade-btn').addEventListener('click', closeUpgradeModal);
+
+    document.querySelectorAll('.activate-plan-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        appState.plan = btn.dataset.activatePlan;
+        saveState();
+        updatePlanUI();
+        renderGamificationUI();
+        closeUpgradeModal();
+        triggerConfetti();
+        showToast('👑 Pro features unlocked!');
+      });
+    });
+    document.getElementById('select-free-plan-btn').addEventListener('click', () => {
+      appState.plan = 'free';
+      applyScene('default');
+      saveState();
+      updatePlanUI();
+      closeUpgradeModal();
+    });
+
+    function applyTheme(themeName) {
+      appState.theme = themeName;
+      document.documentElement.setAttribute('data-theme', themeName);
+      saveState();
+    }
+    function applyScene(sceneName) {
+      if (sceneName !== 'default' && !isProUser()) {
+        openUpgradeModal('Ambient sky wallpapers are unlocked with KoraFocus Pro!');
+        return;
+      }
+      appState.scene = sceneName;
+      if (sceneName === 'default') document.documentElement.removeAttribute('data-scene');
+      else document.documentElement.setAttribute('data-scene', sceneName);
+      saveState();
+      if (sceneName !== 'default') showToast(`🌌 Scene switched to ${sceneName}`);
+    }
+
+    document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.setTheme)));
+    document.querySelectorAll('[data-set-scene]').forEach(b => b.addEventListener('click', () => applyScene(b.dataset.setScene)));
+
+    document.getElementById('save-settings-btn').addEventListener('click', () => {
+      appState.durations.focus = Math.max(1, parseInt(document.getElementById('setting-focus-min').value, 10) || 25);
+      appState.durations.short = Math.max(1, parseInt(document.getElementById('setting-short-min').value, 10) || 5);
+      appState.durations.long = Math.max(1, parseInt(document.getElementById('setting-long-min').value, 10) || 15);
+      appState.dailyGoal = Math.max(1, parseInt(document.getElementById('setting-daily-goal').value, 10) || 4);
+      saveState();
+      switchMode(currentMode);
+      renderGamificationUI();
+      showToast('⚙️ Studio settings saved!');
+    });
+
+    function awardXP(base) {
+      const mult = appState.plan === 'lifetime' ? 2 : 1;
+      const gained = base * mult;
+      appState.xp += gained;
+      return gained;
+    }
+
+    function renderGamificationUI() {
+      const level = Math.floor(appState.xp / 100) + 1;
+      const xpInLevel = appState.xp % 100;
+      document.getElementById('user-level').textContent = level;
+      document.getElementById('xp-bar-fill').style.width = `${xpInLevel}%`;
+      document.getElementById('streak-count').textContent = appState.streak;
+      document.getElementById('today-minutes').textContent = appState.todayMinutes;
+      const goal = appState.dailyGoal || 4;
+      const pct = Math.min(100, Math.round((appState.todayPomos / goal) * 100));
+      document.getElementById('daily-goal-badge').textContent = `${appState.todayPomos} / ${goal} Pomodoros`;
+      document.getElementById('daily-goal-bar').style.width = `${pct}%`;
+      updateTimerUI();
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'glass-card px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-white shadow-xl border border-white/15 view-animate';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#818cf8', '#34d399', '#fb923c', '#f472b6', '#facc15'];
+      const particles = Array.from({ length: 60 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 200,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: Math.random() * -12 - 4,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 1
+      }));
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.vy += 0.45; p.alpha -= 0.016;
+          if (p.alpha > 0) {
+            active = true;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (active) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // Boot Studio
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme(appState.theme);
+      if (isProUser() && appState.scene !== 'default') document.documentElement.setAttribute('data-scene', appState.scene);
+      if (appState.flightOrigin) originSelect.value = appState.flightOrigin;
+      if (appState.flightDestination) destSelect.value = appState.flightDestination;
+      if (appState.mediaEmbedUrl) {
+        const iframe = document.getElementById('media-player-iframe');
+        iframe.src = appState.mediaEmbedUrl;
+        iframe.height = appState.mediaEmbedUrl.includes('youtube.com') ? '200' : '152';
+      }
+
+      document.getElementById('setting-focus-min').value = appState.durations.focus;
+      document.getElementById('setting-short-min').value = appState.durations.short;
+      document.getElementById('setting-long-min').value = appState.durations.long;
+      document.getElementById('setting-daily-goal').value = appState.dailyGoal;
+
+      updateFlightRouteLabels();
+      switchMode('focus');
+      updateAccountUI();
+      renderStudyRooms();
+      renderTasks();
+      renderNotes();
+      renderGamificationUI();
+      updatePlanUI();
+      navigateTo('cockpit');
+    });
+  </script>
+</body>
+</html>
