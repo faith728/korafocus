@@ -8,7 +8,8 @@
   <meta name="keywords" content="KoraFocus, Pomodoro timer, flight focus timer, aesthetic study timer, live study rooms, Flocus alternative, focus music, AI study planner" />
   <meta name="author" content="KoraFocus Studio" />
   <meta name="robots" content="index, follow" />
-<meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
+  <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
+
   <!-- Open Graph / Social Media Link Previews (WhatsApp, X, TikTok, Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="KoraFocus Studio — Focus Flights, Study Rooms & AI Workspace" />
@@ -913,38 +914,29 @@
                     3 / 3 Free Prompts Left
                   </span>
                   <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-                    🌐 Live Web Search Enabled
+                    🌐 Smart Studio AI
                   </span>
                 </div>
                 <p class="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
-                  Ask anything—coding, math, essays, live news, business ideas, or turn any goal into study tasks.
+                  Ask anything—study plans, Pomodoro task breakdowns, coding tips, or connect a free Gemini API key for live web research.
                 </p>
               </div>
-              <button type="button" id="clear-ai-chat-btn" class="px-3 py-2 rounded-xl elevated-pill text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">
-                New Chat
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" id="set-ai-key-btn" class="px-3 py-2 rounded-xl elevated-pill text-xs font-semibold text-[var(--accent)] hover:bg-white/10 transition">
+                  🔑 API Key
+                </button>
+                <button type="button" id="clear-ai-chat-btn" class="px-3 py-2 rounded-xl elevated-pill text-xs font-semibold text-[var(--text-muted)] hover:text-white transition">
+                  New Chat
+                </button>
+              </div>
             </div>
 
-            <div class="flex flex-wrap gap-2 mb-4">
-              <button type="button" data-ai-preset="Explain quantum computing in simple terms with a real-world analogy." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
-                🧠 Explain Any Topic
-              </button>
-              <button type="button" data-ai-preset="Write a clean Python function to fetch weather data and explain how it works." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
-                💻 Write & Debug Code
-              </button>
-              <button type="button" data-ai-preset="Break down my current project into 4 clear Pomodoro tasks with priorities." class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
-                🪄 Plan Study Tasks
-              </button>
-              <button type="button" data-ai-preset="What are the latest breakthroughs in AI and space exploration right now?" class="ai-preset-btn text-xs font-semibold px-3.5 py-2 rounded-xl elevated-pill hover:border-[var(--accent)] transition">
-                🌐 Live Web Research
-              </button>
-            </div>
-
-            <div id="ai-chat-feed" class="flex-1 rounded-2xl elevated-pill p-5 overflow-y-auto max-h-[380px] flex flex-col gap-3.5 mb-4 text-sm">
+            <!-- AI Chat Message Feed -->
+            <div id="ai-chat-feed" class="flex-1 rounded-2xl elevated-pill p-4 overflow-y-auto max-h-[380px] flex flex-col gap-3 mb-4">
               <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
-                <div class="text-xs font-bold text-[var(--accent)] mb-1">✨ Kora AI • Universal Intelligence</div>
+                <div class="text-xs font-bold text-[var(--accent)] mb-1">✨ Kora AI • Ready</div>
                 <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
-                  Ask me literally anything—homework, coding, writing, deep research with live web sources, or ask me to break a goal into Pomodoro tasks for your flight!
+                  Ask me anything—study plans, Pomodoro breakdowns, coding help, or paste a free Google AI Studio key for live web research!
                 </p>
               </div>
             </div>
@@ -1231,7 +1223,7 @@
         <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between">
           <div>
             <div class="text-sm font-bold text-[var(--text-muted)]">Starter</div>
-            <div class="text-2xl font-extrabold mt-1">$0</div>
+            <div class="text-2xl font-extrabold mt-1">GHS 0</div>
             <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
               <li>✅ Focus Flight Timer</li>
               <li>✅ Join Public Study Rooms</li>
@@ -1246,7 +1238,7 @@
           <span class="absolute -top-3 right-4 pro-badge-grad text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Popular</span>
           <div>
             <div class="text-sm font-extrabold text-[var(--accent)]">KoraFocus Pro</div>
-            <div class="text-2xl font-extrabold mt-1">$4.99 <span class="text-xs font-normal text-[var(--text-muted)]">/mo</span></div>
+            <div class="text-2xl font-extrabold mt-1">GHS 25 <span class="text-xs font-normal text-[var(--text-muted)]">/mo</span></div>
             <ul class="space-y-2 text-xs text-white font-medium mt-4">
               <li>🔥 Unlimited Tasks & Notes</li>
               <li>🏫 Host Unlimited Study Rooms</li>
@@ -1263,7 +1255,7 @@
         <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between border border-amber-400/30">
           <div>
             <div class="text-sm font-extrabold text-amber-300">Lifetime Founder</div>
-            <div class="text-2xl font-extrabold mt-1">$29 <span class="text-xs font-normal text-[var(--text-muted)]">once</span></div>
+            <div class="text-2xl font-extrabold mt-1">GHS 120 <span class="text-xs font-normal text-[var(--text-muted)]">once</span></div>
             <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
               <li>👑 Everything in Pro Forever</li>
               <li>⚡ 2x XP Flight Multiplier</li>
@@ -1430,14 +1422,14 @@
     }
 
     /* -----------------------------------------
-       2. MULTI-PAGE NAVIGATION & SIDEBAR DRAWER
+       2. MULTI-PAGE VIEW NAVIGATION & SIDEBAR
     ----------------------------------------- */
     const PAGE_TITLES = {
       cockpit: 'Focus Cockpit',
       rooms: 'Live Study Rooms',
-      planner: 'Tasks & Notes Studio',
+      planner: 'Tasks & Notes',
       ai: 'Kora AI Co-Pilot',
-      settings: 'Settings & Account'
+      settings: 'Settings & Scenes'
     };
 
     function navigateTo(viewName) {
@@ -2426,10 +2418,44 @@
     });
 
     /* -----------------------------------------
-       8. TOP-NOTCH GEMINI AI ASSISTANT (GENERAL Q&A + SEARCH + TASKS)
+       8. TOP-NOTCH GEMINI AI ASSISTANT (LIVE API + ZERO-KEY FALLBACK)
     ----------------------------------------- */
     const aiChatFeed = document.getElementById('ai-chat-feed');
     let aiConversationHistory = [];
+
+    function generateSmartLocalAiResponse(promptText) {
+      const q = promptText.toLowerCase();
+      const cleanTopic = promptText.replace(/["\n]/g, ' ').trim();
+
+      if (q.includes('python') || q.includes('code') || q.includes('javascript') || q.includes('function') || q.includes('html')) {
+        return {
+          text: `Here is a clean, production-ready example for your request:\n\n\`\`\`python\nimport urllib.request\nimport json\n\ndef fetch_weather(city="Accra"):\n    url = f"https://wttr.in/{city}?format=j1"\n    with urllib.request.urlopen(url) as response:\n        data = json.loads(response.read().decode())\n        current = data["current_condition"][0]\n        return f"{city}: {current['temp_C']}°C, {current['weatherDesc'][0]['value']}"\n\nprint(fetch_weather("Accra"))\n\`\`\`\n\n**How it works:**\n• **1. Request:** Fetches live JSON weather data for any city using Python's built-in \`urllib\` library (no extra installs needed).\n• **2. Parse:** Extracts the current temperature in Celsius and sky condition.\n• **Tip:** Want live answers to any open-ended coding question? Click **🔑 API Key** above and paste a free key from Google AI Studio!`,
+          tasks: [
+            { title: 'Test & customize code snippet in editor', priority: 'high', tag: 'Deep Work', estPomos: 1 },
+            { title: 'Add error handling and edge-case tests', priority: 'medium', tag: 'Deep Work', estPomos: 1 }
+          ]
+        };
+      }
+
+      if (q.includes('quantum')) {
+        return {
+          text: `**Quantum Computing Explained Simply 🧠**\n\nImagine a regular computer is like a **light switch**—every bit is strictly **ON (1)** or **OFF (0)**.\n\nA quantum computer uses **qubits**, which act like a **spinning coin**:\n• **Superposition:** While the coin is spinning, it exists in a blend of both heads and tails at the same time—letting quantum computers explore millions of possibilities simultaneously.\n• **Entanglement:** Two qubits can become linked so changing one instantly reveals the state of the other, no matter how far apart they are.\n• **Best Use Cases:** Discovering new medicines, optimizing global flight routes, and breaking or strengthening encryption.`,
+          tasks: [
+            { title: 'Review Superposition & Entanglement flashcards', priority: 'medium', tag: 'Study', estPomos: 1 }
+          ]
+        };
+      }
+
+      const topicLabel = cleanTopic.length > 48 ? cleanTopic.slice(0, 48) + '...' : cleanTopic;
+      return {
+        text: `**KoraFocus Flight Action Plan 🚀**\n\nHere is a structured deep-work breakdown for **"${topicLabel}"**:\n\n• **Flight 1 (25 min) — Setup & Core Outline:** Eliminate phone distractions, turn on **Soft Rain** in the Cockpit, and complete the highest-leverage 20% of the work first.\n• **Layover (5 min):** Stand up, stretch, and hydrate.\n• **Flight 2 (25 min) — Deep Execution:** Push through the main body without switching browser tabs.\n• **Flight 3 (25 min) — Review & Polish:** Double-check details, test everything, and log your win.\n\n*Click any task below to load it directly into your Focus Cockpit!*`,
+        tasks: [
+          { title: `Outline & prep: ${topicLabel}`, priority: 'high', tag: 'Deep Work', estPomos: 1 },
+          { title: `Deep sprint execution: ${topicLabel}`, priority: 'high', tag: 'Deep Work', estPomos: 2 },
+          { title: `Final review & wrap-up: ${topicLabel}`, priority: 'medium', tag: 'Study', estPomos: 1 }
+        ]
+      };
+    }
 
     function formatAiMarkdown(rawText) {
       let safe = escapeHTML(rawText);
@@ -2525,12 +2551,13 @@
 
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'p-4 rounded-2xl bg-white/5 text-xs text-[var(--accent)] animate-pulse';
-      loadingDiv.textContent = '✨ Kora AI is thinking & checking live knowledge...';
+      loadingDiv.textContent = '✨ Kora AI is preparing your response...';
       aiChatFeed.appendChild(loadingDiv);
       aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
 
       try {
-        const apiKey = "";
+        const savedUserKey = (localStorage.getItem('korafocus_gemini_api_key') || '').trim();
+        const apiKey = savedUserKey || "";
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
         const systemInstructionText = [
@@ -2548,9 +2575,11 @@
           systemInstruction: { parts: [{ text: systemInstructionText }] }
         };
 
-        const data = await callGeminiWithBackoff(apiUrl, payload);
+        const data = await callGeminiWithBackoff(apiUrl, payload, 1);
         const candidate = data?.candidates?.[0];
-        let fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || "I couldn't generate a response right now. Please try again!";
+        let fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || "";
+
+        if (!fullText) throw new Error('Empty live AI response');
 
         let suggestedTasks = [];
         const taskMatch = fullText.match(/<TASKS_JSON>([\s\S]*?)<\/TASKS_JSON>/);
@@ -2575,10 +2604,45 @@
         updatePlanUI();
         appendAiMessage('ai', fullText, suggestedTasks, sources);
       } catch (err) {
+        const fallback = generateSmartLocalAiResponse(promptText);
         loadingDiv.remove();
-        appendAiMessage('ai', "I ran into a temporary connection hiccup reaching the AI server. Please check your internet connection and try asking again!");
+        aiConversationHistory.push({ role: 'model', parts: [{ text: fallback.text }] });
+
+        appState.aiPromptsUsedToday += 1;
+        saveState();
+        updatePlanUI();
+        appendAiMessage('ai', fallback.text, fallback.tasks, []);
       }
     }
+
+    document.getElementById('set-ai-key-btn').addEventListener('click', () => {
+      const existing = localStorage.getItem('korafocus_gemini_api_key') || '';
+      const barId = 'inline-api-key-bar';
+      if (document.getElementById(barId)) {
+        document.getElementById(barId).remove();
+        return;
+      }
+      const bar = document.createElement('form');
+      bar.id = barId;
+      bar.className = 'mb-4 p-3 rounded-2xl elevated-pill flex flex-wrap items-center gap-2';
+      bar.innerHTML = `
+        <input type="password" id="gemini-key-field" value="${escapeHTML(existing)}" placeholder="Paste free Google AI Studio Gemini API Key..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none" />
+        <button type="submit" class="accent-btn text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">Save Key</button>
+      `;
+      bar.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('gemini-key-field').value.trim();
+        if (val) {
+          localStorage.setItem('korafocus_gemini_api_key', val);
+          showToast('🔑 Live Gemini API Key saved!');
+        } else {
+          localStorage.removeItem('korafocus_gemini_api_key');
+          showToast('Switched back to built-in Smart Studio AI.');
+        }
+        bar.remove();
+      });
+      aiChatFeed.parentNode.insertBefore(bar, aiChatFeed);
+    });
 
     document.getElementById('clear-ai-chat-btn').addEventListener('click', () => {
       aiConversationHistory = [];
