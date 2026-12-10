@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KoraFocus Studio — Focus Flights, Study Rooms & AI Workspace</title>
+  <title>KoraFocus Studio — Focus Flights, Live Study Rooms & AI Workspace</title>
+  <meta name="description" content="KoraFocus Studio is a free aesthetic Pomodoro flight timer, live co-working study rooms, ambient soundscape mixer, Spotify/YouTube cabin player, and AI study assistant." />
+  <meta name="keywords" content="KoraFocus, Pomodoro timer, flight focus timer, aesthetic study timer, live study rooms, Flocus alternative, focus music, AI study planner" />
+  <meta name="author" content="KoraFocus Studio" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media Link Previews (WhatsApp, X, TikTok, Discord) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KoraFocus Studio — Focus Flights, Study Rooms & AI Workspace" />
+  <meta property="og:description" content="Turn your study & deep work sessions into scenic flights. Join live study rooms, mix ambient rain, play Spotify/YouTube, and plan with Kora AI." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KoraFocus Studio — Focus Flights & Live Study Rooms" />
+  <meta name="twitter:description" content="Turn your study & deep work sessions into scenic flights with live study rooms, ambient soundscapes, and Kora AI." />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
@@ -2419,7 +2432,6 @@
     let aiConversationHistory = [];
 
     function formatAiMarkdown(rawText) {
-      // Escape HTML first for safety, then format code blocks, bold, inline code, and bullet lists
       let safe = escapeHTML(rawText);
       safe = safe.replace(/```([\w]*)\n([\s\S]*?)```/g, (_, lang, code) => {
         return `<pre class="my-2 p-3 rounded-xl bg-black/60 border border-white/10 font-mono-timer text-xs overflow-x-auto text-emerald-300"><code>${code.trim()}</code></pre>`;
@@ -2540,7 +2552,6 @@
         const candidate = data?.candidates?.[0];
         let fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || "I couldn't generate a response right now. Please try again!";
 
-        // Extract optional <TASKS_JSON> block if AI included actionable tasks
         let suggestedTasks = [];
         const taskMatch = fullText.match(/<TASKS_JSON>([\s\S]*?)<\/TASKS_JSON>/);
         if (taskMatch) {
@@ -2550,7 +2561,6 @@
           fullText = fullText.replace(/<TASKS_JSON>[\s\S]*?<\/TASKS_JSON>/, '').trim();
         }
 
-        // Extract Google Search grounding sources if present
         let sources = [];
         const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
         sources = attributions
