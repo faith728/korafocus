@@ -1242,9 +1242,9 @@
               <li>🌌 Scenic Sky Wallpapers</li>
             </ul>
           </div>
-          <button data-activate-plan="pro" class="activate-plan-btn mt-6 w-full py-3 rounded-xl accent-btn text-white text-xs font-extrabold cursor-pointer">
-            Upgrade to Pro
-          </button>
+          <a href="https://selar.com/s3145vqw3r" target="_blank" rel="noopener noreferrer" data-activate-plan="pro" class="activate-plan-btn mt-6 w-full py-3 rounded-xl accent-btn text-white text-xs font-extrabold cursor-pointer text-center block">
+            Upgrade to Pro (Selar)
+          </a>
         </div>
 
         <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between border border-amber-400/30">
@@ -1257,10 +1257,24 @@
               <li>🏅 Gold Founder Profile Badge</li>
             </ul>
           </div>
-          <button data-activate-plan="lifetime" class="activate-plan-btn mt-6 w-full py-3 rounded-xl pro-badge-grad text-xs font-extrabold cursor-pointer">
-            Get Lifetime Pass
-          </button>
+          <a href="https://selar.com/17wa9r6161" target="_blank" rel="noopener noreferrer" data-activate-plan="lifetime" class="activate-plan-btn mt-6 w-full py-3 rounded-xl pro-badge-grad text-xs font-extrabold cursor-pointer text-center block">
+            Get Lifetime Pass (Selar)
+          </a>
         </div>
+      </div>
+
+      <!-- Secret Unlock Code Box (For Buyers Returning From Selar) -->
+      <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-white">Already paid on Selar?</div>
+          <div class="text-[11px] text-[var(--text-muted)]">Enter your receipt unlock code to activate immediately</div>
+        </div>
+        <form id="redeem-code-form" class="flex items-center gap-2">
+          <input id="redeem-code-input" type="text" placeholder="e.g. PRO2026" class="px-3.5 py-2 rounded-xl elevated-pill text-xs font-mono-timer uppercase text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] w-36" required />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition cursor-pointer">
+            Unlock
+          </button>
+        </form>
       </div>
     </div>
   </div>
@@ -2609,17 +2623,45 @@
     document.getElementById('settings-upgrade-btn').addEventListener('click', () => openUpgradeModal());
     document.getElementById('close-upgrade-btn').addEventListener('click', closeUpgradeModal);
 
-    document.querySelectorAll('.activate-plan-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        appState.plan = btn.dataset.activatePlan;
-        saveState();
-        updatePlanUI();
-        renderGamificationUI();
-        closeUpgradeModal();
-        triggerConfetti();
-        showToast('👑 Pro features unlocked!');
-      });
+    function activatePlanFromCode(rawCode) {
+      const code = (rawCode || '').trim().toUpperCase();
+      if (code === 'PRO2026' || code === 'KORAPRO') {
+        appState.plan = 'pro';
+      } else if (code === 'FOUNDER2026' || code === 'KORAFOUNDER') {
+        appState.plan = 'lifetime';
+      } else {
+        return false;
+      }
+      saveState();
+      updatePlanUI();
+      renderGamificationUI();
+      closeUpgradeModal();
+      triggerConfetti();
+      showToast(appState.plan === 'lifetime' ? '👑 Lifetime Founder Pass activated!' : '✨ KoraFocus Pro activated!');
+      return true;
+    }
+
+    document.getElementById('redeem-code-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('redeem-code-input');
+      if (activatePlanFromCode(input.value)) {
+        input.value = '';
+      } else {
+        showToast('⚠️ Invalid unlock code. Check your Selar receipt!');
+      }
     });
+
+    function checkUrlUnlockParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const unlockParam = params.get('unlock');
+        if (unlockParam && activatePlanFromCode(unlockParam)) {
+          const cleanUrl = window.location.pathname;
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      } catch (e) {}
+    }
+
     document.getElementById('select-free-plan-btn').addEventListener('click', () => {
       appState.plan = 'free';
       applyScene('default');
@@ -2757,6 +2799,7 @@
       renderNotes();
       renderGamificationUI();
       updatePlanUI();
+      checkUrlUnlockParam();
       navigateTo('cockpit');
     });
   </script>
