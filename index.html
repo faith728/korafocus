@@ -430,17 +430,17 @@
               </div>
 
               <!-- Flight Route Selector Bar -->
-              <div class="grid grid-cols-11 items-center gap-2 p-3 rounded-2xl elevated-pill mb-6">
-                <div class="col-span-5">
-                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Departure</label>
-                  <select id="flight-origin" class="w-full bg-black/35 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[var(--accent)] cursor-pointer">
-                    <option value="ACC|Accra|🇬🇭">🇬🇭 ACC • Accra</option>
-                    <option value="NYC|New York|🇺🇸">🇺🇸 NYC • New York</option>
-                    <option value="LON|London|🇬🇧">🇬🇧 LON • London</option>
-                    <option value="LOS|Lagos|🇳🇬">🇳🇬 LOS • Lagos</option>
-                    <option value="DXB|Dubai|🇦🇪">🇦🇪 DXB • Dubai</option>
-                    <option value="TYO|Tokyo|🇯🇵">🇯🇵 TYO • Tokyo</option>
-                  </select>
+              <div class="grid grid-cols-11 items-center gap-2 p-3 rounded-2xl elevated-pill mb-6 relative z-20">
+                <div class="col-span-5 relative">
+                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Departure (196 Countries)</label>
+                  <button type="button" id="origin-picker-trigger" class="w-full bg-black/35 border border-white/10 hover:border-[var(--accent)] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white flex items-center justify-between gap-1.5 text-left transition cursor-pointer">
+                    <span id="origin-picker-label" class="truncate">🇬🇭 ACC • Ghana</span>
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"></i>
+                  </button>
+                  <div id="origin-picker-dropdown" class="hidden absolute left-0 right-0 mt-1.5 rounded-2xl bg-[#11111a] border border-white/15 shadow-2xl p-2.5 z-40 min-w-[230px]">
+                    <input id="origin-search-input" type="text" placeholder="Type country or city..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] mb-2" />
+                    <div id="origin-country-list" class="max-h-52 overflow-y-auto flex flex-col gap-1"></div>
+                  </div>
                 </div>
 
                 <div class="col-span-1 flex justify-center pt-4">
@@ -449,16 +449,16 @@
                   </button>
                 </div>
 
-                <div class="col-span-5">
-                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Destination</label>
-                  <select id="flight-destination" class="w-full bg-black/35 border border-white/10 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:border-[var(--accent)] cursor-pointer">
-                    <option value="TYO|Tokyo|🇯🇵" selected>🇯🇵 TYO • Tokyo</option>
-                    <option value="PAR|Paris|🇫🇷">🇫🇷 PAR • Paris</option>
-                    <option value="KEF|Reykjavik|🇮🇸">🇮🇸 KEF • Reykjavik</option>
-                    <option value="SIN|Singapore|🇸🇬">🇸🇬 SIN • Singapore</option>
-                    <option value="CPT|Cape Town|🇿🇦">🇿🇦 CPT • Cape Town</option>
-                    <option value="ACC|Accra|🇬🇭">🇬🇭 ACC • Accra</option>
-                  </select>
+                <div class="col-span-5 relative">
+                  <label class="block text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)] mb-1 px-1">Destination (196 Countries)</label>
+                  <button type="button" id="dest-picker-trigger" class="w-full bg-black/35 border border-white/10 hover:border-[var(--accent)] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white flex items-center justify-between gap-1.5 text-left transition cursor-pointer">
+                    <span id="dest-picker-label" class="truncate">🇯🇵 TYO • Japan</span>
+                    <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0"></i>
+                  </button>
+                  <div id="dest-picker-dropdown" class="hidden absolute right-0 mt-1.5 rounded-2xl bg-[#11111a] border border-white/15 shadow-2xl p-2.5 z-40 min-w-[230px]">
+                    <input id="dest-search-input" type="text" placeholder="Type country or city..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/10 text-xs text-white placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)] mb-2" />
+                    <div id="dest-country-list" class="max-h-52 overflow-y-auto flex flex-col gap-1"></div>
+                  </div>
                 </div>
               </div>
 
@@ -647,6 +647,14 @@
                       <span id="vol-pad-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
                     </div>
                     <input type="range" min="0" max="100" value="0" data-channel="pad" data-pro-feature="ambient-pad" class="sound-slider w-full" />
+                  </div>
+
+                  <div class="p-3 rounded-2xl elevated-pill border border-amber-400/20">
+                    <div class="flex justify-between text-xs font-semibold mb-1.5">
+                      <span class="flex items-center gap-1.5 text-amber-200">🪐 Cosmic Deep Space <span class="founder-lock-tag text-[9px] font-extrabold px-1.5 rounded pro-badge-grad">FOUNDER 👑</span></span>
+                      <span id="vol-space-val" class="font-mono-timer text-[var(--text-muted)]">0%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="0" data-channel="space" data-founder-feature="ambient-space" class="sound-slider w-full" />
                   </div>
                 </div>
               </div>
@@ -1092,6 +1100,18 @@
                 </div>
               </div>
 
+              <!-- Founder Aircraft & Flight Trail Selector -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs text-[var(--text-muted)]">Aircraft & Sky Trail</label>
+                  <span class="founder-lock-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad">FOUNDER 👑</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+                  <button type="button" data-set-aircraft="standard" class="p-3 rounded-xl elevated-pill hover:border-white/30">✈️ Standard Jetliner</button>
+                  <button type="button" data-set-aircraft="concorde" class="p-3 rounded-xl elevated-pill hover:border-amber-400 text-amber-300">👑 Gold Supersonic</button>
+                </div>
+              </div>
+
               <!-- Scenic Wallpapers -->
               <div>
                 <div class="flex items-center justify-between mb-2">
@@ -1104,6 +1124,18 @@
                   <button type="button" data-set-scene="kyoto" class="p-3 rounded-xl elevated-pill hover:border-rose-400">🌸 Kyoto Dusk</button>
                   <button type="button" data-set-scene="rainy-cafe" class="p-3 rounded-xl elevated-pill hover:border-sky-400">🌧️ Midnight Café</button>
                 </div>
+              </div>
+
+              <!-- Flight Passport Stamps Collection (Founder Exclusive) -->
+              <div class="pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold text-white flex items-center gap-1.5">
+                    <span>🛂 Flight Passport Stamps</span>
+                    <span class="founder-lock-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad">FOUNDER 👑</span>
+                  </label>
+                  <span id="passport-stamp-count" class="text-[11px] font-mono-timer text-amber-300">0 / 6 Visited</span>
+                </div>
+                <div id="passport-stamps-grid" class="grid grid-cols-3 gap-2 text-center"></div>
               </div>
 
               <button id="save-settings-btn" class="w-full py-3.5 rounded-2xl accent-btn text-white text-sm font-bold cursor-pointer">
@@ -1194,6 +1226,17 @@
           </select>
         </div>
 
+        <div class="p-3 rounded-2xl elevated-pill border border-amber-400/20">
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Private Room Passcode (Optional)</span>
+            </label>
+            <span class="founder-lock-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad">FOUNDER 👑</span>
+          </div>
+          <input id="new-room-passcode" type="text" placeholder="Leave blank for public, or set VIP code..." class="w-full p-2.5 rounded-xl bg-black/40 border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
         <button type="submit" class="mt-2 w-full py-3.5 rounded-2xl accent-btn text-white text-sm font-extrabold cursor-pointer">
           Launch & Enter Room
         </button>
@@ -1225,8 +1268,9 @@
             <div class="text-sm font-bold text-[var(--text-muted)]">Starter</div>
             <div class="text-2xl font-extrabold mt-1">GHS 0</div>
             <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
-              <li>✅ Focus Flight Timer</li>
+              <li>✅ Focus Flight Timer (24 Free Countries)</li>
               <li>✅ Join Public Study Rooms</li>
+              <li>✅ Soft Rain & Cabin Hum Audio</li>
               <li>✅ Up to 5 Tasks & 2 Notes</li>
               <li>✅ 3 Daily AI Prompts</li>
             </ul>
@@ -1235,16 +1279,17 @@
         </div>
 
         <div class="p-5 rounded-2xl bg-gradient-to-b from-indigo-500/20 to-purple-500/10 border-2 border-[var(--accent)] flex flex-col justify-between relative">
-          <span class="absolute -top-3 right-4 pro-badge-grad text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Popular</span>
+          <span class="absolute -top-3 right-4 bg-[var(--accent)] text-black text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Monthly</span>
           <div>
             <div class="text-sm font-extrabold text-[var(--accent)]">KoraFocus Pro</div>
             <div class="text-2xl font-extrabold mt-1">GHS 25 <span class="text-xs font-normal text-[var(--text-muted)]">/mo</span></div>
             <ul class="space-y-2 text-xs text-white font-medium mt-4">
+              <li>🌍 Unlock 140+ Global Flight Countries</li>
               <li>🔥 Unlimited Tasks & Notes</li>
-              <li>🏫 Host Unlimited Study Rooms</li>
-              <li>🤖 Unlimited AI Co-Pilot</li>
-              <li>🎧 All 4 Cabin Soundscapes</li>
-              <li>🌌 Scenic Sky Wallpapers</li>
+              <li>🤖 Unlimited Kora AI Prompts</li>
+              <li>🎧 Forest Breeze & Alpha Pad Audio</li>
+              <li>📄 1-Click Markdown Note Export</li>
+              <li>🏫 Host Public Study Rooms</li>
             </ul>
           </div>
           <a href="https://selar.com/s3145vqw3r" target="_blank" rel="noopener noreferrer" data-activate-plan="pro" class="activate-plan-btn mt-6 w-full py-3 rounded-xl accent-btn text-white text-xs font-extrabold cursor-pointer text-center block">
@@ -1252,14 +1297,18 @@
           </a>
         </div>
 
-        <div class="p-5 rounded-2xl elevated-pill flex flex-col justify-between border border-amber-400/30">
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-amber-500/20 to-orange-500/10 flex flex-col justify-between border-2 border-amber-400/70 relative">
+          <span class="absolute -top-3 right-4 pro-badge-grad text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Best Value 👑</span>
           <div>
             <div class="text-sm font-extrabold text-amber-300">Lifetime Founder</div>
             <div class="text-2xl font-extrabold mt-1">GHS 120 <span class="text-xs font-normal text-[var(--text-muted)]">once</span></div>
-            <ul class="space-y-2 text-xs text-[var(--text-main)] mt-4">
-              <li>👑 Everything in Pro Forever</li>
-              <li>⚡ 2x XP Flight Multiplier</li>
-              <li>🏅 Gold Founder Profile Badge</li>
+            <ul class="space-y-2 text-xs text-white font-medium mt-4">
+              <li>👑 All 196 Countries + VIP Island Routes</li>
+              <li>🌌 Scenic Sky Wallpapers (Aurora & Kyoto)</li>
+              <li>🪐 Cosmic Deep Space Soundscape</li>
+              <li>🛫 Gold Supersonic Jet & Flight Passport</li>
+              <li>🔒 Private Password-Locked Study Rooms</li>
+              <li>⚡ 2x XP Multiplier & Gold Crown Badge</li>
             </ul>
           </div>
           <a href="https://selar.com/17wa9r6161" target="_blank" rel="noopener noreferrer" data-activate-plan="lifetime" class="activate-plan-btn mt-6 w-full py-3 rounded-xl pro-badge-grad text-xs font-extrabold cursor-pointer text-center block">
@@ -1366,8 +1415,10 @@
       plan: 'free',
       theme: 'obsidian',
       scene: 'default',
-      flightOrigin: 'ACC|Accra|🇬🇭',
-      flightDestination: 'TYO|Tokyo|🇯🇵',
+      aircraft: 'standard',
+      flightOrigin: 'ACC|Ghana|🇬🇭',
+      flightDestination: 'TYO|Japan|🇯🇵',
+      passportStamps: [],
       durations: { focus: 25, short: 5, long: 15 },
       dailyGoal: 4,
       xp: 0,
@@ -1390,28 +1441,20 @@
       ]
     };
 
-    let appState = loadState();
-
-    function isProUser() {
-      return appState.plan === 'pro' || appState.plan === 'lifetime';
-    }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
-        const today = new Date().toDateString();
-        if (parsed.lastActiveDate !== today) {
+        if (parsed.lastActiveDate !== new Date().toDateString()) {
           parsed.todayMinutes = 0;
           parsed.todayPomos = 0;
           parsed.aiPromptsUsedToday = 0;
-          parsed.lastActiveDate = today;
-          parsed.streak = (parsed.streak || 0) + 1;
+          parsed.lastActiveDate = new Date().toDateString();
         }
-        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+        return { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), ...parsed };
       } catch (e) {
-        return structuredClone(DEFAULT_STATE);
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
     }
 
@@ -1420,6 +1463,322 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
     }
+
+    let appState = loadState();
+
+    function isProUser() {
+      return appState.plan === 'pro' || appState.plan === 'lifetime';
+    }
+
+    function isFounderUser() {
+      return appState.plan === 'lifetime';
+    }
+
+    /* -----------------------------------------
+       1B. ALL 196 COUNTRIES DATABASE (FREE, PRO & FOUNDER TIERS)
+    ----------------------------------------- */
+    const ALL_196_COUNTRIES = [
+      // FREE STARTER TIER (24 Popular Hubs)
+      { code: 'ACC', name: 'Ghana', capital: 'Accra', flag: '🇬🇭', tier: 'free' },
+      { code: 'LOS', name: 'Nigeria', capital: 'Abuja / Lagos', flag: '🇳🇬', tier: 'free' },
+      { code: 'JFK', name: 'United States', capital: 'Washington D.C.', flag: '🇺🇸', tier: 'free' },
+      { code: 'LHR', name: 'United Kingdom', capital: 'London', flag: '🇬🇧', tier: 'free' },
+      { code: 'TYO', name: 'Japan', capital: 'Tokyo', flag: '🇯🇵', tier: 'free' },
+      { code: 'CDG', name: 'France', capital: 'Paris', flag: '🇫🇷', tier: 'free' },
+      { code: 'DXB', name: 'United Arab Emirates', capital: 'Abu Dhabi / Dubai', flag: '🇦🇪', tier: 'free' },
+      { code: 'CPT', name: 'South Africa', capital: 'Pretoria / Cape Town', flag: '🇿🇦', tier: 'free' },
+      { code: 'NBO', name: 'Kenya', capital: 'Nairobi', flag: '🇰🇪', tier: 'free' },
+      { code: 'YYZ', name: 'Canada', capital: 'Ottawa / Toronto', flag: '🇨🇦', tier: 'free' },
+      { code: 'FRA', name: 'Germany', capital: 'Berlin', flag: '🇩🇪', tier: 'free' },
+      { code: 'GRU', name: 'Brazil', capital: 'Brasília / São Paulo', flag: '🇧🇷', tier: 'free' },
+      { code: 'DEL', name: 'India', capital: 'New Delhi', flag: '🇮🇳', tier: 'free' },
+      { code: 'ICN', name: 'South Korea', capital: 'Seoul', flag: '🇰🇷', tier: 'free' },
+      { code: 'SYD', name: 'Australia', capital: 'Canberra / Sydney', flag: '🇦🇺', tier: 'free' },
+      { code: 'SIN', name: 'Singapore', capital: 'Singapore', flag: '🇸🇬', tier: 'free' },
+      { code: 'CAI', name: 'Egypt', capital: 'Cairo', flag: '🇪🇬', tier: 'free' },
+      { code: 'CMN', name: 'Morocco', capital: 'Rabat / Casablanca', flag: '🇲🇦', tier: 'free' },
+      { code: 'FCO', name: 'Italy', capital: 'Rome', flag: '🇮🇹', tier: 'free' },
+      { code: 'MAD', name: 'Spain', capital: 'Madrid', flag: '🇪🇸', tier: 'free' },
+      { code: 'AMS', name: 'Netherlands', capital: 'Amsterdam', flag: '🇳🇱', tier: 'free' },
+      { code: 'IST', name: 'Turkey', capital: 'Ankara / Istanbul', flag: '🇹🇷', tier: 'free' },
+      { code: 'MEX', name: 'Mexico', capital: 'Mexico City', flag: '🇲🇽', tier: 'free' },
+      { code: 'PEK', name: 'China', capital: 'Beijing', flag: '🇨🇳', tier: 'free' },
+
+      // PRO TIER (120+ Global Destinations)
+      { code: 'KBL', name: 'Afghanistan', capital: 'Kabul', flag: '🇦🇫', tier: 'pro' },
+      { code: 'TIA', name: 'Albania', capital: 'Tirana', flag: '🇦🇱', tier: 'pro' },
+      { code: 'ALG', name: 'Algeria', capital: 'Algiers', flag: '🇩🇿', tier: 'pro' },
+      { code: 'LAD', name: 'Angola', capital: 'Luanda', flag: '🇦🇴', tier: 'pro' },
+      { code: 'EZE', name: 'Argentina', capital: 'Buenos Aires', flag: '🇦🇷', tier: 'pro' },
+      { code: 'EVN', name: 'Armenia', capital: 'Yerevan', flag: '🇦🇲', tier: 'pro' },
+      { code: 'VIE', name: 'Austria', capital: 'Vienna', flag: '🇦🇹', tier: 'pro' },
+      { code: 'GYD', name: 'Azerbaijan', capital: 'Baku', flag: '🇦🇿', tier: 'pro' },
+      { code: 'BAH', name: 'Bahrain', capital: 'Manama', flag: '🇧🇭', tier: 'pro' },
+      { code: 'DAC', name: 'Bangladesh', capital: 'Dhaka', flag: '🇧🇩', tier: 'pro' },
+      { code: 'MSQ', name: 'Belarus', capital: 'Minsk', flag: '🇧🇾', tier: 'pro' },
+      { code: 'BRU', name: 'Belgium', capital: 'Brussels', flag: '🇧🇪', tier: 'pro' },
+      { code: 'BZE', name: 'Belize', capital: 'Belmopan', flag: '🇧🇿', tier: 'pro' },
+      { code: 'COO', name: 'Benin', capital: 'Porto-Novo', flag: '🇧🇯', tier: 'pro' },
+      { code: 'LPB', name: 'Bolivia', capital: 'La Paz', flag: '🇧🇴', tier: 'pro' },
+      { code: 'SJJ', name: 'Bosnia and Herzegovina', capital: 'Sarajevo', flag: '🇧🇦', tier: 'pro' },
+      { code: 'GBE', name: 'Botswana', capital: 'Gaborone', flag: '🇧🇼', tier: 'pro' },
+      { code: 'SOF', name: 'Bulgaria', capital: 'Sofia', flag: '🇧🇬', tier: 'pro' },
+      { code: 'OUA', name: 'Burkina Faso', capital: 'Ouagadougou', flag: '🇧🇫', tier: 'pro' },
+      { code: 'BJM', name: 'Burundi', capital: 'Gitega', flag: '🇧🇮', tier: 'pro' },
+      { code: 'PNH', name: 'Cambodia', capital: 'Phnom Penh', flag: '🇰🇭', tier: 'pro' },
+      { code: 'NSI', name: 'Cameroon', capital: 'Yaoundé', flag: '🇨🇲', tier: 'pro' },
+      { code: 'BGF', name: 'Central African Republic', capital: 'Bangui', flag: '🇨🇫', tier: 'pro' },
+      { code: 'NDJ', name: 'Chad', capital: "N'Djamena", flag: '🇹🇩', tier: 'pro' },
+      { code: 'SCL', name: 'Chile', capital: 'Santiago', flag: '🇨🇱', tier: 'pro' },
+      { code: 'BOG', name: 'Colombia', capital: 'Bogotá', flag: '🇨🇴', tier: 'pro' },
+      { code: 'BZV', name: 'Congo', capital: 'Brazzaville', flag: '🇨🇬', tier: 'pro' },
+      { code: 'SJO', name: 'Costa Rica', capital: 'San José', flag: '🇨🇷', tier: 'pro' },
+      { code: 'ABJ', name: 'Côte d’Ivoire', capital: 'Yamoussoukro / Abidjan', flag: '🇨🇮', tier: 'pro' },
+      { code: 'ZAG', name: 'Croatia', capital: 'Zagreb', flag: '🇭🇷', tier: 'pro' },
+      { code: 'HAV', name: 'Cuba', capital: 'Havana', flag: '🇨🇺', tier: 'pro' },
+      { code: 'LCA', name: 'Cyprus', capital: 'Nicosia', flag: '🇨🇾', tier: 'pro' },
+      { code: 'PRG', name: 'Czech Republic', capital: 'Prague', flag: '🇨🇿', tier: 'pro' },
+      { code: 'FIH', name: 'DR Congo', capital: 'Kinshasa', flag: '🇨🇩', tier: 'pro' },
+      { code: 'CPH', name: 'Denmark', capital: 'Copenhagen', flag: '🇩🇰', tier: 'pro' },
+      { code: 'SDQ', name: 'Dominican Republic', capital: 'Santo Domingo', flag: '🇩🇴', tier: 'pro' },
+      { code: 'UIO', name: 'Ecuador', capital: 'Quito', flag: '🇪🇨', tier: 'pro' },
+      { code: 'SAL', name: 'El Salvador', capital: 'San Salvador', flag: '🇸🇻', tier: 'pro' },
+      { code: 'SSG', name: 'Equatorial Guinea', capital: 'Malabo', flag: '🇬🇶', tier: 'pro' },
+      { code: 'ASM', name: 'Eritrea', capital: 'Asmara', flag: '🇪🇷', tier: 'pro' },
+      { code: 'TLL', name: 'Estonia', capital: 'Tallinn', flag: '🇪🇪', tier: 'pro' },
+      { code: 'SHO', name: 'Eswatini', capital: 'Mbabane', flag: '🇸🇿', tier: 'pro' },
+      { code: 'ADD', name: 'Ethiopia', capital: 'Addis Ababa', flag: '🇪🇹', tier: 'pro' },
+      { code: 'HEL', name: 'Finland', capital: 'Helsinki', flag: '🇫🇮', tier: 'pro' },
+      { code: 'LBV', name: 'Gabon', capital: 'Libreville', flag: '🇬🇦', tier: 'pro' },
+      { code: 'BJL', name: 'Gambia', capital: 'Banjul', flag: '🇬🇲', tier: 'pro' },
+      { code: 'TBS', name: 'Georgia', capital: 'Tbilisi', flag: '🇬🇪', tier: 'pro' },
+      { code: 'ATH', name: 'Greece', capital: 'Athens', flag: '🇬🇷', tier: 'pro' },
+      { code: 'GUA', name: 'Guatemala', capital: 'Guatemala City', flag: '🇬🇹', tier: 'pro' },
+      { code: 'CKY', name: 'Guinea', capital: 'Conakry', flag: '🇬🇳', tier: 'pro' },
+      { code: 'OXB', name: 'Guinea-Bissau', capital: 'Bissau', flag: '🇬🇼', tier: 'pro' },
+      { code: 'GEO', name: 'Guyana', capital: 'Georgetown', flag: '🇬🇾', tier: 'pro' },
+      { code: 'PAP', name: 'Haiti', capital: 'Port-au-Prince', flag: '🇭🇹', tier: 'pro' },
+      { code: 'TGU', name: 'Honduras', capital: 'Tegucigalpa', flag: '🇭🇳', tier: 'pro' },
+      { code: 'BUD', name: 'Hungary', capital: 'Budapest', flag: '🇭🇺', tier: 'pro' },
+      { code: 'CGK', name: 'Indonesia', capital: 'Jakarta', flag: '🇮🇩', tier: 'pro' },
+      { code: 'IKA', name: 'Iran', capital: 'Tehran', flag: '🇮🇷', tier: 'pro' },
+      { code: 'BGW', name: 'Iraq', capital: 'Baghdad', flag: '🇮🇶', tier: 'pro' },
+      { code: 'DUB', name: 'Ireland', capital: 'Dublin', flag: '🇮🇪', tier: 'pro' },
+      { code: 'TLV', name: 'Israel', capital: 'Jerusalem', flag: '🇮🇱', tier: 'pro' },
+      { code: 'KIN', name: 'Jamaica', capital: 'Kingston', flag: '🇯🇲', tier: 'pro' },
+      { code: 'AMM', name: 'Jordan', capital: 'Amman', flag: '🇯🇴', tier: 'pro' },
+      { code: 'NQZ', name: 'Kazakhstan', capital: 'Astana', flag: '🇰🇿', tier: 'pro' },
+      { code: 'KWI', name: 'Kuwait', capital: 'Kuwait City', flag: '🇰🇼', tier: 'pro' },
+      { code: 'FRU', name: 'Kyrgyzstan', capital: 'Bishkek', flag: '🇰🇬', tier: 'pro' },
+      { code: 'VTE', name: 'Laos', capital: 'Vientiane', flag: '🇱🇦', tier: 'pro' },
+      { code: 'RIX', name: 'Latvia', capital: 'Riga', flag: '🇱🇻', tier: 'pro' },
+      { code: 'BEY', name: 'Lebanon', capital: 'Beirut', flag: '🇱🇧', tier: 'pro' },
+      { code: 'MSU', name: 'Lesotho', capital: 'Maseru', flag: '🇱🇸', tier: 'pro' },
+      { code: 'ROB', name: 'Liberia', capital: 'Monrovia', flag: '🇱🇷', tier: 'pro' },
+      { code: 'TIP', name: 'Libya', capital: 'Tripoli', flag: '🇱🇾', tier: 'pro' },
+      { code: 'VNO', name: 'Lithuania', capital: 'Vilnius', flag: '🇱🇹', tier: 'pro' },
+      { code: 'LUX', name: 'Luxembourg', capital: 'Luxembourg', flag: '🇱🇺', tier: 'pro' },
+      { code: 'TNR', name: 'Madagascar', capital: 'Antananarivo', flag: '🇲🇬', tier: 'pro' },
+      { code: 'LLW', name: 'Malawi', capital: 'Lilongwe', flag: '🇲🇼', tier: 'pro' },
+      { code: 'KUL', name: 'Malaysia', capital: 'Kuala Lumpur', flag: '🇲🇾', tier: 'pro' },
+      { code: 'BKO', name: 'Mali', capital: 'Bamako', flag: '🇲🇱', tier: 'pro' },
+      { code: 'MLA', name: 'Malta', capital: 'Valletta', flag: '🇲🇹', tier: 'pro' },
+      { code: 'NKC', name: 'Mauritania', capital: 'Nouakchott', flag: '🇲🇷', tier: 'pro' },
+      { code: 'MRU', name: 'Mauritius', capital: 'Port Louis', flag: '🇲🇺', tier: 'pro' },
+      { code: 'KIV', name: 'Moldova', capital: 'Chișinău', flag: '🇲🇩', tier: 'pro' },
+      { code: 'ULN', name: 'Mongolia', capital: 'Ulaanbaatar', flag: '🇲🇳', tier: 'pro' },
+      { code: 'TGD', name: 'Montenegro', capital: 'Podgorica', flag: '🇲🇪', tier: 'pro' },
+      { code: 'MPM', name: 'Mozambique', capital: 'Maputo', flag: '🇲🇿', tier: 'pro' },
+      { code: 'RGN', name: 'Myanmar', capital: 'Naypyidaw', flag: '🇲🇲', tier: 'pro' },
+      { code: 'WDH', name: 'Namibia', capital: 'Windhoek', flag: '🇳🇦', tier: 'pro' },
+      { code: 'KTM', name: 'Nepal', capital: 'Kathmandu', flag: '🇳🇵', tier: 'pro' },
+      { code: 'AKL', name: 'New Zealand', capital: 'Wellington / Auckland', flag: '🇳🇿', tier: 'pro' },
+      { code: 'MGA', name: 'Nicaragua', capital: 'Managua', flag: '🇳🇮', tier: 'pro' },
+      { code: 'NIM', name: 'Niger', capital: 'Niamey', flag: '🇳🇪', tier: 'pro' },
+      { code: 'SKP', name: 'North Macedonia', capital: 'Skopje', flag: '🇲🇰', tier: 'pro' },
+      { code: 'OSL', name: 'Norway', capital: 'Oslo', flag: '🇳🇴', tier: 'pro' },
+      { code: 'MCT', name: 'Oman', capital: 'Muscat', flag: '🇴🇲', tier: 'pro' },
+      { code: 'ISB', name: 'Pakistan', capital: 'Islamabad', flag: '🇵🇰', tier: 'pro' },
+      { code: 'PTY', name: 'Panama', capital: 'Panama City', flag: '🇵🇦', tier: 'pro' },
+      { code: 'ASU', name: 'Paraguay', capital: 'Asunción', flag: '🇵🇾', tier: 'pro' },
+      { code: 'LIM', name: 'Peru', capital: 'Lima', flag: '🇵🇪', tier: 'pro' },
+      { code: 'MNL', name: 'Philippines', capital: 'Manila', flag: '🇵🇭', tier: 'pro' },
+      { code: 'WAW', name: 'Poland', capital: 'Warsaw', flag: '🇵🇱', tier: 'pro' },
+      { code: 'LIS', name: 'Portugal', capital: 'Lisbon', flag: '🇵🇹', tier: 'pro' },
+      { code: 'DOH', name: 'Qatar', capital: 'Doha', flag: '🇶🇦', tier: 'pro' },
+      { code: 'OTP', name: 'Romania', capital: 'Bucharest', flag: '🇷🇴', tier: 'pro' },
+      { code: 'SVO', name: 'Russia', capital: 'Moscow', flag: '🇷🇺', tier: 'pro' },
+      { code: 'KGL', name: 'Rwanda', capital: 'Kigali', flag: '🇷🇼', tier: 'pro' },
+      { code: 'RUH', name: 'Saudi Arabia', capital: 'Riyadh', flag: '🇸🇦', tier: 'pro' },
+      { code: 'DSS', name: 'Senegal', capital: 'Dakar', flag: '🇸🇳', tier: 'pro' },
+      { code: 'BEG', name: 'Serbia', capital: 'Belgrade', flag: '🇷🇸', tier: 'pro' },
+      { code: 'FNA', name: 'Sierra Leone', capital: 'Freetown', flag: '🇸🇱', tier: 'pro' },
+      { code: 'BTS', name: 'Slovakia', capital: 'Bratislava', flag: '🇸🇰', tier: 'pro' },
+      { code: 'LJU', name: 'Slovenia', capital: 'Ljubljana', flag: '🇸🇮', tier: 'pro' },
+      { code: 'MGQ', name: 'Somalia', capital: 'Mogadishu', flag: '🇸🇴', tier: 'pro' },
+      { code: 'JUB', name: 'South Sudan', capital: 'Juba', flag: '🇸🇸', tier: 'pro' },
+      { code: 'CMB', name: 'Sri Lanka', capital: 'Colombo', flag: '🇱🇰', tier: 'pro' },
+      { code: 'KRT', name: 'Sudan', capital: 'Khartoum', flag: '🇸🇩', tier: 'pro' },
+      { code: 'PBM', name: 'Suriname', capital: 'Paramaribo', flag: '🇸🇷', tier: 'pro' },
+      { code: 'ARN', name: 'Sweden', capital: 'Stockholm', flag: '🇸🇪', tier: 'pro' },
+      { code: 'ZRH', name: 'Switzerland', capital: 'Bern / Zurich', flag: '🇨🇭', tier: 'pro' },
+      { code: 'DAM', name: 'Syria', capital: 'Damascus', flag: '🇸🇾', tier: 'pro' },
+      { code: 'TPE', name: 'Taiwan', capital: 'Taipei', flag: '🇹🇼', tier: 'pro' },
+      { code: 'DYU', name: 'Tajikistan', capital: 'Dushanbe', flag: '🇹🇯', tier: 'pro' },
+      { code: 'DAR', name: 'Tanzania', capital: 'Dodoma / Dar es Salaam', flag: '🇹🇿', tier: 'pro' },
+      { code: 'BKK', name: 'Thailand', capital: 'Bangkok', flag: '🇹🇭', tier: 'pro' },
+      { code: 'LFW', name: 'Togo', capital: 'Lomé', flag: '🇹🇬', tier: 'pro' },
+      { code: 'POS', name: 'Trinidad and Tobago', capital: 'Port of Spain', flag: '🇹🇹', tier: 'pro' },
+      { code: 'TUN', name: 'Tunisia', capital: 'Tunis', flag: '🇹🇳', tier: 'pro' },
+      { code: 'ASB', name: 'Turkmenistan', capital: 'Ashgabat', flag: '🇹🇲', tier: 'pro' },
+      { code: 'EBB', name: 'Uganda', capital: 'Kampala', flag: '🇺🇬', tier: 'pro' },
+      { code: 'KBP', name: 'Ukraine', capital: 'Kyiv', flag: '🇺🇦', tier: 'pro' },
+      { code: 'MVD', name: 'Uruguay', capital: 'Montevideo', flag: '🇺🇾', tier: 'pro' },
+      { code: 'TAS', name: 'Uzbekistan', capital: 'Tashkent', flag: '🇺🇿', tier: 'pro' },
+      { code: 'CCS', name: 'Venezuela', capital: 'Caracas', flag: '🇻🇪', tier: 'pro' },
+      { code: 'HAN', name: 'Vietnam', capital: 'Hanoi', flag: '🇻🇳', tier: 'pro' },
+      { code: 'SAH', name: 'Yemen', capital: "Sana'a", flag: '🇾🇪', tier: 'pro' },
+      { code: 'LUN', name: 'Zambia', capital: 'Lusaka', flag: '🇿🇲', tier: 'pro' },
+      { code: 'HRE', name: 'Zimbabwe', capital: 'Harare', flag: '🇿🇼', tier: 'pro' },
+
+      // LIFETIME FOUNDER VIP TIER (Exclusive Island Nations, Microstates & Remote Destinations)
+      { code: 'ALV', name: 'Andorra', capital: 'Andorra la Vella', flag: '🇦🇩', tier: 'lifetime' },
+      { code: 'ANU', name: 'Antigua and Barbuda', capital: "St. John's", flag: '🇦🇬', tier: 'lifetime' },
+      { code: 'NAS', name: 'Bahamas', capital: 'Nassau', flag: '🇧🇸', tier: 'lifetime' },
+      { code: 'BGI', name: 'Barbados', capital: 'Bridgetown', flag: '🇧🇧', tier: 'lifetime' },
+      { code: 'PBH', name: 'Bhutan', capital: 'Thimphu', flag: '🇧🇹', tier: 'lifetime' },
+      { code: 'BWN', name: 'Brunei', capital: 'Bandar Seri Begawan', flag: '🇧🇳', tier: 'lifetime' },
+      { code: 'RAI', name: 'Cabo Verde', capital: 'Praia', flag: '🇨🇻', tier: 'lifetime' },
+      { code: 'YVA', name: 'Comoros', capital: 'Moroni', flag: '🇰🇲', tier: 'lifetime' },
+      { code: 'JIB', name: 'Djibouti', capital: 'Djibouti', flag: '🇩🇯', tier: 'lifetime' },
+      { code: 'DOM', name: 'Dominica', capital: 'Roseau', flag: '🇩🇲', tier: 'lifetime' },
+      { code: 'NAN', name: 'Fiji', capital: 'Suva', flag: '🇫🇯', tier: 'lifetime' },
+      { code: 'GND', name: 'Grenada', capital: "St. George's", flag: '🇬🇩', tier: 'lifetime' },
+      { code: 'KEF', name: 'Iceland', capital: 'Reykjavik', flag: '🇮🇸', tier: 'lifetime' },
+      { code: 'TRW', name: 'Kiribati', capital: 'Tarawa', flag: '🇰🇮', tier: 'lifetime' },
+      { code: 'PRN', name: 'Kosovo', capital: 'Pristina', flag: '🇽🇰', tier: 'lifetime' },
+      { code: 'VAD', name: 'Liechtenstein', capital: 'Vaduz', flag: '🇱🇮', tier: 'lifetime' },
+      { code: 'MLE', name: 'Maldives', capital: 'Malé', flag: '🇲🇻', tier: 'lifetime' },
+      { code: 'MAJ', name: 'Marshall Islands', capital: 'Majuro', flag: '🇲🇭', tier: 'lifetime' },
+      { code: 'PNI', name: 'Micronesia', capital: 'Palikir', flag: '🇫🇲', tier: 'lifetime' },
+      { code: 'MCM', name: 'Monaco', capital: 'Monaco', flag: '🇲🇨', tier: 'lifetime' },
+      { code: 'INU', name: 'Nauru', capital: 'Yaren', flag: '🇳🇷', tier: 'lifetime' },
+      { code: 'FNJ', name: 'North Korea', capital: 'Pyongyang', flag: '🇰🇵', tier: 'lifetime' },
+      { code: 'ROR', name: 'Palau', capital: 'Ngerulmud', flag: '🇵🇼', tier: 'lifetime' },
+      { code: 'GZA', name: 'Palestine', capital: 'Ramallah', flag: '🇵🇸', tier: 'lifetime' },
+      { code: 'POM', name: 'Papua New Guinea', capital: 'Port Moresby', flag: '🇵🇬', tier: 'lifetime' },
+      { code: 'SKB', name: 'Saint Kitts and Nevis', capital: 'Basseterre', flag: '🇰🇳', tier: 'lifetime' },
+      { code: 'UVF', name: 'Saint Lucia', capital: 'Castries', flag: '🇱🇨', tier: 'lifetime' },
+      { code: 'SVD', name: 'Saint Vincent and the Grenadines', capital: 'Kingstown', flag: '🇻🇨', tier: 'lifetime' },
+      { code: 'APW', name: 'Samoa', capital: 'Apia', flag: '🇼🇸', tier: 'lifetime' },
+      { code: 'SAI', name: 'San Marino', capital: 'San Marino', flag: '🇸🇲', tier: 'lifetime' },
+      { code: 'TMS', name: 'São Tomé and Príncipe', capital: 'São Tomé', flag: '🇸🇹', tier: 'lifetime' },
+      { code: 'SEZ', name: 'Seychelles', capital: 'Victoria', flag: '🇸🇨', tier: 'lifetime' },
+      { code: 'HIR', name: 'Solomon Islands', capital: 'Honiara', flag: '🇸🇧', tier: 'lifetime' },
+      { code: 'DIL', name: 'Timor-Leste', capital: 'Dili', flag: '🇹🇱', tier: 'lifetime' },
+      { code: 'TBU', name: 'Tonga', capital: 'Nukuʻalofa', flag: '🇹🇴', tier: 'lifetime' },
+      { code: 'FUN', name: 'Tuvalu', capital: 'Funafuti', flag: '🇹🇻', tier: 'lifetime' },
+      { code: 'VLI', name: 'Vanuatu', capital: 'Port Vila', flag: '🇻🇺', tier: 'lifetime' },
+      { code: 'VAT', name: 'Vatican City', capital: 'Vatican City', flag: '🇻🇦', tier: 'lifetime' }
+    ];
+
+    function canAccessCountry(countryObj) {
+      if (!countryObj || countryObj.tier === 'free') return true;
+      if (countryObj.tier === 'pro') return isProUser();
+      if (countryObj.tier === 'lifetime') return isFounderUser();
+      return false;
+    }
+
+    function setupSearchableCountryPicker(side) {
+      const trigger = document.getElementById(`${side}-picker-trigger`);
+      const dropdown = document.getElementById(`${side}-picker-dropdown`);
+      const searchInput = document.getElementById(`${side}-search-input`);
+      const listEl = document.getElementById(`${side}-country-list`);
+
+      function renderCountryOptions(query = '') {
+        const q = query.trim().toLowerCase();
+        const matches = ALL_196_COUNTRIES.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.capital.toLowerCase().includes(q) ||
+          c.code.toLowerCase().includes(q)
+        );
+
+        if (matches.length === 0) {
+          listEl.innerHTML = `<div class="text-xs text-[var(--text-muted)] text-center py-4">No country found for "${escapeHTML(query)}"</div>`;
+          return;
+        }
+
+        listEl.innerHTML = matches.map(c => {
+          const unlocked = canAccessCountry(c);
+          let badgeHtml = '';
+          if (!unlocked && c.tier === 'pro') {
+            badgeHtml = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad shrink-0">PRO 🔒</span>`;
+          } else if (!unlocked && c.tier === 'lifetime') {
+            badgeHtml = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded pro-badge-grad shrink-0">FOUNDER 👑</span>`;
+          } else if (c.tier === 'lifetime') {
+            badgeHtml = `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 shrink-0">VIP 👑</span>`;
+          }
+
+          return `
+            <button type="button" data-code="${c.code}" class="w-full px-2.5 py-2 rounded-xl hover:bg-white/10 text-left flex items-center justify-between gap-2 transition cursor-pointer ${unlocked ? 'text-white' : 'text-[var(--text-muted)]'}">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate">${c.flag} ${escapeHTML(c.name)} <span class="font-mono-timer text-[10px] opacity-70">(${c.code})</span></div>
+                <div class="text-[10px] text-[var(--text-muted)] truncate">${escapeHTML(c.capital)}</div>
+              </div>
+              ${badgeHtml}
+            </button>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('button[data-code]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const selected = ALL_196_COUNTRIES.find(item => item.code === btn.dataset.code);
+            if (!selected) return;
+
+            if (!canAccessCountry(selected)) {
+              dropdown.classList.add('hidden');
+              if (selected.tier === 'lifetime') {
+                openUpgradeModal(`${selected.flag} ${selected.name} is an exclusive Lifetime Founder VIP destination! Upgrade to unlock all 196 countries.`);
+              } else {
+                openUpgradeModal(`${selected.flag} ${selected.name} is unlocked with KoraFocus Pro (140+ countries) or Lifetime Founder (all 196 countries)!`);
+              }
+              return;
+            }
+
+            const packed = `${selected.code}|${selected.name}|${selected.flag}`;
+            if (side === 'origin') appState.flightOrigin = packed;
+            else appState.flightDestination = packed;
+
+            saveState();
+            updateFlightRouteLabels();
+            updateTimerUI();
+            renderStudyRooms();
+            dropdown.classList.add('hidden');
+            showToast(`✈️ ${side === 'origin' ? 'Departure' : 'Destination'} set to ${selected.flag} ${selected.name}`);
+          });
+        });
+      }
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const otherSide = side === 'origin' ? 'dest' : 'origin';
+        document.getElementById(`${otherSide}-picker-dropdown`).classList.add('hidden');
+        dropdown.classList.toggle('hidden');
+        if (!dropdown.classList.contains('hidden')) {
+          searchInput.value = '';
+          renderCountryOptions('');
+          setTimeout(() => searchInput.focus(), 30);
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => renderCountryOptions(e.target.value));
+      dropdown.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    document.addEventListener('click', () => {
+      document.getElementById('origin-picker-dropdown')?.classList.add('hidden');
+      document.getElementById('dest-picker-dropdown')?.classList.add('hidden');
+    });
 
     /* -----------------------------------------
        2. MULTI-PAGE VIEW NAVIGATION & SIDEBAR
@@ -1732,6 +2091,10 @@
     // Create Room Modal
     const createRoomModal = document.getElementById('create-room-modal');
     document.getElementById('open-create-room-btn').addEventListener('click', () => {
+      if (!isProUser()) {
+        openUpgradeModal('Creating custom Study Rooms is unlocked with KoraFocus Pro or Lifetime Founder!');
+        return;
+      }
       createRoomModal.classList.remove('hidden');
       createRoomModal.classList.add('flex');
     });
@@ -1743,17 +2106,23 @@
       e.preventDefault();
       const name = document.getElementById('new-room-name').value.trim();
       const vibe = document.getElementById('new-room-vibe').value;
+      const passcode = document.getElementById('new-room-passcode').value.trim();
       if (!name) return;
+
+      if (passcode && !isFounderUser()) {
+        openUpgradeModal('Password-locked Private Study Rooms are an exclusive Lifetime Founder 👑 perk!');
+        return;
+      }
 
       const newRoom = {
         id: 'custom-room-' + Date.now(),
-        name: '🛫 ' + name,
-        vibe,
+        name: (passcode ? '🔒 ' : '🛫 ') + name,
+        vibe: passcode ? `${vibe} • Private VIP Passcode` : vibe,
         host: appState.user ? appState.user.name : 'You',
         onlineCount: 1,
-        tag: 'Custom Cabin',
+        tag: passcode ? 'Founder VIP Room 👑' : 'Custom Cabin',
         members: [],
-        checkins: [{ author: 'System', text: 'Room is live! Share your focus goal below.' }]
+        checkins: [{ author: 'System', text: passcode ? `Private room locked with passcode "${passcode}".` : 'Room is live! Share your focus goal below.' }]
       };
       appState.customRooms = [newRoom, ...(appState.customRooms || [])];
       appState.joinedRoomId = newRoom.id;
@@ -1762,7 +2131,8 @@
       createRoomModal.classList.add('hidden');
       createRoomModal.classList.remove('flex');
       document.getElementById('new-room-name').value = '';
-      showToast('🎉 Custom Study Room launched!');
+      document.getElementById('new-room-passcode').value = '';
+      showToast(passcode ? '🔒 Private VIP Study Room launched!' : '🎉 Custom Study Room launched!');
     });
 
     /* -----------------------------------------
@@ -1784,13 +2154,13 @@
     const flightBasePath = document.getElementById('flight-base-path');
     const flightProgressPath = document.getElementById('flight-progress-path');
     const airplaneMarker = document.getElementById('airplane-marker');
-    const originSelect = document.getElementById('flight-origin');
-    const destSelect = document.getElementById('flight-destination');
 
     function updateFlightRouteLabels() {
-      const [oCode, oName, oFlag] = (appState.flightOrigin || 'ACC|Accra|🇬🇭').split('|');
-      const [dCode, dName, dFlag] = (appState.flightDestination || 'TYO|Tokyo|🇯🇵').split('|');
+      const [oCode, oName, oFlag] = (appState.flightOrigin || 'ACC|Ghana|🇬🇭').split('|');
+      const [dCode, dName, dFlag] = (appState.flightDestination || 'TYO|Japan|🇯🇵').split('|');
 
+      document.getElementById('origin-picker-label').textContent = `${oFlag} ${oCode} • ${oName}`;
+      document.getElementById('dest-picker-label').textContent = `${dFlag} ${dCode} • ${dName}`;
       document.getElementById('svg-origin-code').textContent = oCode;
       document.getElementById('svg-dest-code').textContent = dCode;
       document.getElementById('flight-route-subtitle').textContent = `${oFlag} ${oName} ✈️ ${dFlag} ${dName}`;
@@ -1917,6 +2287,12 @@
         completedFocusInCycle += 1;
         const gained = awardXP(minsEarned);
 
+        // Award Passport Stamp for Lifetime Founders
+        if (isFounderUser() && dCode && !(appState.passportStamps || []).includes(dCode)) {
+          appState.passportStamps = [...(appState.passportStamps || []), dCode];
+          renderPassportStamps();
+        }
+
         if (appState.activeTaskId) {
           const task = appState.tasks.find(t => t.id === appState.activeTaskId);
           if (task) {
@@ -1941,29 +2317,14 @@
       }
     }
 
-    originSelect.addEventListener('change', (e) => {
-      appState.flightOrigin = e.target.value;
-      saveState();
-      updateFlightRouteLabels();
-      updateTimerUI();
-      renderStudyRooms();
-    });
-    destSelect.addEventListener('change', (e) => {
-      appState.flightDestination = e.target.value;
-      saveState();
-      updateFlightRouteLabels();
-      updateTimerUI();
-      renderStudyRooms();
-    });
     document.getElementById('swap-route-btn').addEventListener('click', () => {
       const temp = appState.flightOrigin;
       appState.flightOrigin = appState.flightDestination;
       appState.flightDestination = temp;
-      originSelect.value = appState.flightOrigin;
-      destSelect.value = appState.flightDestination;
       saveState();
       updateFlightRouteLabels();
       updateTimerUI();
+      renderStudyRooms();
     });
 
     toggleBtn.addEventListener('click', () => (isRunning ? pauseTimer() : startTimer()));
@@ -1979,7 +2340,7 @@
         this.ctx = null;
         this.isMuted = false;
         this.channels = {};
-        this.volumes = { rain: 0, brown: 0, wind: 0, pad: 0 };
+        this.volumes = { rain: 0, brown: 0, wind: 0, pad: 0, space: 0 };
       }
       init() {
         if (this.ctx) {
@@ -2001,7 +2362,8 @@
         this.channels.rain = this.createNoiseChannel(noiseBuffer, 'bandpass', 1100, 0.7);
         this.channels.brown = this.createNoiseChannel(noiseBuffer, 'lowpass', 240, 1.0);
         this.channels.wind = this.createNoiseChannel(noiseBuffer, 'bandpass', 480, 2.2);
-        this.channels.pad = this.createPadChannel();
+        this.channels.pad = this.createPadChannel(174, 178);
+        this.channels.space = this.createPadChannel(110, 164.81);
       }
       createNoiseChannel(buffer, filterType, freq, Q) {
         const source = this.ctx.createBufferSource();
@@ -2019,13 +2381,13 @@
         source.start();
         return gain;
       }
-      createPadChannel() {
+      createPadChannel(f1 = 174, f2 = 178) {
         const osc1 = this.ctx.createOscillator();
         const osc2 = this.ctx.createOscillator();
         osc1.type = 'sine';
         osc2.type = 'triangle';
-        osc1.frequency.value = 174;
-        osc2.frequency.value = 178;
+        osc1.frequency.value = f1;
+        osc2.frequency.value = f2;
         const filter = this.ctx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = 320;
@@ -2044,7 +2406,8 @@
         this.volumes[channel] = percent;
         const gainNode = this.channels[channel];
         if (!gainNode) return;
-        const normalized = this.isMuted ? 0 : (percent / 100) * (channel === 'pad' ? 0.14 : 0.35);
+        const scale = (channel === 'pad' || channel === 'space') ? 0.14 : 0.35;
+        const normalized = this.isMuted ? 0 : (percent / 100) * scale;
         gainNode.gain.setTargetAtTime(normalized, this.ctx.currentTime, 0.08);
       }
       toggleMute() {
@@ -2077,6 +2440,11 @@
     document.querySelectorAll('.sound-slider').forEach(slider => {
       slider.addEventListener('input', (e) => {
         const ch = e.target.dataset.channel;
+        if (e.target.dataset.founderFeature && !isFounderUser()) {
+          e.target.value = 0;
+          openUpgradeModal('🪐 Cosmic Deep Space Drone is an exclusive Lifetime Founder 👑 soundscape!');
+          return;
+        }
         if (e.target.dataset.proFeature && !isProUser()) {
           e.target.value = 0;
           openUpgradeModal('Forest Breeze & Alpha Wave Binaural Pad are Pro soundscapes.');
@@ -2682,15 +3050,60 @@
 
     function updatePlanUI() {
       const pro = isProUser();
-      document.getElementById('sidebar-plan-text').textContent = pro ? 'Pro Studio Active' : 'Upgrade to Pro';
-      document.getElementById('settings-plan-badge').textContent = pro ? (appState.plan === 'lifetime' ? 'Founder 👑' : 'Pro ✨') : 'Free Plan';
+      const founder = isFounderUser();
+      document.getElementById('sidebar-plan-text').textContent = founder ? 'Founder Pass 👑' : pro ? 'Pro Studio Active' : 'Upgrade to Pro';
+      document.getElementById('settings-plan-badge').textContent = founder ? 'Founder 👑' : pro ? 'Pro ✨' : 'Free Plan';
       document.querySelectorAll('.pro-lock-tag').forEach(tag => (tag.style.display = pro ? 'none' : 'inline-block'));
+      document.querySelectorAll('.founder-lock-tag').forEach(tag => (tag.style.display = founder ? 'none' : 'inline-block'));
 
       document.getElementById('task-limit-badge').textContent = pro ? `${appState.tasks.length} Tasks` : `${appState.tasks.length} / ${FREE_LIMITS.maxTasks} Free`;
       document.getElementById('notes-limit-badge').textContent = pro ? `${appState.notes.length} Notes` : `${appState.notes.length} / ${FREE_LIMITS.maxNotes} Free`;
       const left = Math.max(0, FREE_LIMITS.maxDailyAiPrompts - appState.aiPromptsUsedToday);
       document.getElementById('ai-credits-badge').textContent = pro ? 'Unlimited AI ⚡' : `${left} / ${FREE_LIMITS.maxDailyAiPrompts} Free Prompts Left`;
       updateAccountUI();
+      renderPassportStamps();
+    }
+
+    function applyAircraft(type) {
+      if (type === 'concorde' && !isFounderUser()) {
+        openUpgradeModal('👑 Gold Supersonic Aircraft & Flight Trail is exclusive to Lifetime Founders!');
+        return;
+      }
+      appState.aircraft = type;
+      const planeGroup = document.querySelector('#airplane-marker .plane-alive');
+      if (planeGroup) {
+        if (type === 'concorde') {
+          planeGroup.innerHTML = `
+            <ellipse cx="-16" cy="0" rx="13" ry="3.5" fill="#fbbf24" opacity="0.7" />
+            <path d="M16 0 L2 -3 L-8 -14 L-12 -14 L-5 -2 L-14 -2 L-17 -6 L-20 -6 L-17 0 L-20 6 L-17 6 L-14 2 L-5 2 L-12 14 L-8 14 L2 3 Z" fill="#fde68a" stroke="#f59e0b" stroke-width="1.2" />
+          `;
+        } else {
+          planeGroup.innerHTML = `
+            <ellipse cx="-14" cy="0" rx="10" ry="3" fill="var(--accent)" opacity="0.55" />
+            <path d="M14 0 L4 -3 L-4 -13 L-8 -13 L-3 -2 L-11 -2 L-14 -6 L-17 -6 L-15 0 L-17 6 L-14 6 L-11 2 L-3 2 L-8 13 L-4 13 L4 3 Z" fill="#ffffff" stroke="var(--accent-strong)" stroke-width="1" />
+          `;
+        }
+      }
+      saveState();
+    }
+
+    function renderPassportStamps() {
+      const grid = document.getElementById('passport-stamps-grid');
+      const countEl = document.getElementById('passport-stamp-count');
+      if (!grid || !countEl) return;
+      const stamps = appState.passportStamps || [];
+      countEl.textContent = `${stamps.length} / 196 Visited`;
+      const showcase = ['ACC', 'TYO', 'CDG', 'KEF', 'MLE', 'JFK'];
+      grid.innerHTML = showcase.map(code => {
+        const c = ALL_196_COUNTRIES.find(item => item.code === code) || { code, flag: '🌍', name: code };
+        const visited = stamps.includes(code);
+        return `
+          <div class="p-2 rounded-xl elevated-pill ${visited ? 'border border-amber-400/50 bg-amber-500/10' : 'opacity-45'}">
+            <div class="text-base">${c.flag}</div>
+            <div class="text-[10px] font-mono-timer font-bold text-white">${c.code}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     document.getElementById('sidebar-upgrade-btn').addEventListener('click', () => openUpgradeModal());
@@ -2750,8 +3163,8 @@
       saveState();
     }
     function applyScene(sceneName) {
-      if (sceneName !== 'default' && !isProUser()) {
-        openUpgradeModal('Ambient sky wallpapers are unlocked with KoraFocus Pro!');
+      if (sceneName !== 'default' && !isFounderUser()) {
+        openUpgradeModal('🌌 Scenic Sky Wallpapers (Aurora, Kyoto Dusk & Midnight Café) are exclusive Lifetime Founder 👑 perks!');
         return;
       }
       appState.scene = sceneName;
@@ -2763,73 +3176,84 @@
 
     document.querySelectorAll('[data-set-theme]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.setTheme)));
     document.querySelectorAll('[data-set-scene]').forEach(b => b.addEventListener('click', () => applyScene(b.dataset.setScene)));
+    document.querySelectorAll('[data-set-aircraft]').forEach(b => b.addEventListener('click', () => {
+      applyAircraft(b.dataset.setAircraft);
+      if (b.dataset.setAircraft === 'standard' || isFounderUser()) showToast('✈️ Aircraft updated!');
+    }));
 
     document.getElementById('save-settings-btn').addEventListener('click', () => {
-      appState.durations.focus = Math.max(1, parseInt(document.getElementById('setting-focus-min').value, 10) || 25);
-      appState.durations.short = Math.max(1, parseInt(document.getElementById('setting-short-min').value, 10) || 5);
-      appState.durations.long = Math.max(1, parseInt(document.getElementById('setting-long-min').value, 10) || 15);
-      appState.dailyGoal = Math.max(1, parseInt(document.getElementById('setting-daily-goal').value, 10) || 4);
+      const f = Math.max(1, Math.min(120, parseInt(document.getElementById('setting-focus-min').value, 10) || 25));
+      const s = Math.max(1, Math.min(45, parseInt(document.getElementById('setting-short-min').value, 10) || 5));
+      const l = Math.max(1, Math.min(60, parseInt(document.getElementById('setting-long-min').value, 10) || 15));
+      const g = Math.max(1, Math.min(20, parseInt(document.getElementById('setting-daily-goal').value, 10) || 4));
+      appState.durations = { focus: f, short: s, long: l };
+      appState.dailyGoal = g;
       saveState();
       switchMode(currentMode);
       renderGamificationUI();
-      showToast('⚙️ Studio settings saved!');
+      showToast('✅ Studio settings saved!');
     });
 
-    function awardXP(base) {
-      const mult = appState.plan === 'lifetime' ? 2 : 1;
-      const gained = base * mult;
-      appState.xp += gained;
+    function awardXP(basePoints) {
+      const mult = isFounderUser() ? 2 : 1;
+      const gained = basePoints * mult;
+      appState.xp = (appState.xp || 0) + gained;
       return gained;
     }
 
     function renderGamificationUI() {
-      const level = Math.floor(appState.xp / 100) + 1;
-      const xpInLevel = appState.xp % 100;
+      const xp = appState.xp || 0;
+      const level = Math.floor(xp / 100) + 1;
+      const progressPct = xp % 100;
       document.getElementById('user-level').textContent = level;
-      document.getElementById('xp-bar-fill').style.width = `${xpInLevel}%`;
-      document.getElementById('streak-count').textContent = appState.streak;
-      document.getElementById('today-minutes').textContent = appState.todayMinutes;
-      const goal = appState.dailyGoal || 4;
-      const pct = Math.min(100, Math.round((appState.todayPomos / goal) * 100));
-      document.getElementById('daily-goal-badge').textContent = `${appState.todayPomos} / ${goal} Pomodoros`;
-      document.getElementById('daily-goal-bar').style.width = `${pct}%`;
-      updateTimerUI();
+      document.getElementById('xp-bar-fill').style.width = `${progressPct}%`;
+      document.getElementById('streak-count').textContent = appState.streak || 1;
+      document.getElementById('today-minutes').textContent = appState.todayMinutes || 0;
+      document.getElementById('daily-goal-badge').textContent = `${appState.todayPomos || 0} / ${appState.dailyGoal || 4} Pomodoros`;
+      const goalPct = Math.min(100, Math.round(((appState.todayPomos || 0) / (appState.dailyGoal || 4)) * 100));
+      document.getElementById('daily-goal-bar').style.width = `${goalPct}%`;
     }
 
     function escapeHTML(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function showToast(message) {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
-      toast.className = 'glass-card px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-white shadow-xl border border-white/15 view-animate';
+      toast.className = 'px-4 py-3 rounded-2xl glass-card border border-white/15 text-xs font-bold text-white shadow-2xl view-animate';
       toast.textContent = message;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.3s ease';
         setTimeout(() => toast.remove(), 300);
-      }, 3000);
+      }, 3200);
     }
 
     function triggerConfetti() {
       const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
       const ctx = canvas.getContext('2d');
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      const colors = ['#818cf8', '#34d399', '#fb923c', '#f472b6', '#facc15'];
-      const particles = Array.from({ length: 60 }, () => ({
-        x: canvas.width * 0.5 + (Math.random() - 0.5) * 200,
-        y: canvas.height * 0.45,
-        vx: (Math.random() - 0.5) * 14,
-        vy: Math.random() * -12 - 4,
+      const colors = ['#818cf8', '#34d399', '#fbbf24', '#f472b6', '#38bdf8'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 0.7) * 16,
         size: Math.random() * 7 + 4,
         color: colors[Math.floor(Math.random() * colors.length)],
         alpha: 1
       }));
+
       function animate() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         let active = false;
@@ -2851,9 +3275,10 @@
     // Boot Studio
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme(appState.theme);
-      if (isProUser() && appState.scene !== 'default') document.documentElement.setAttribute('data-scene', appState.scene);
-      if (appState.flightOrigin) originSelect.value = appState.flightOrigin;
-      if (appState.flightDestination) destSelect.value = appState.flightDestination;
+      if (isFounderUser() && appState.scene !== 'default') document.documentElement.setAttribute('data-scene', appState.scene);
+      if (isFounderUser() && appState.aircraft === 'concorde') applyAircraft('concorde');
+      setupSearchableCountryPicker('origin');
+      setupSearchableCountryPicker('dest');
       if (appState.mediaEmbedUrl) {
         const iframe = document.getElementById('media-player-iframe');
         iframe.src = appState.mediaEmbedUrl;
