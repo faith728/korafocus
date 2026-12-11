@@ -9,6 +9,7 @@
   <meta name="author" content="KoraFocus Studio" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="WXQgc_L6qR3iD4Y_-zJhdrlyY4TcXi1mKblhNUzvP_w" />
+
   <!-- Open Graph / Social Media Link Previews (WhatsApp, X, TikTok, Discord) -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="KoraFocus Studio — Focus Flights, Study Rooms & AI Workspace" />
@@ -953,13 +954,71 @@
               <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
                 <div class="text-xs font-bold text-[var(--accent)] mb-1">✨ Kora AI • Ready</div>
                 <p class="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
-                  Ask me anything—study plans, Pomodoro breakdowns, coding help, or paste a free Google AI Studio key for live web research!
+                  Ask me anything—coding, essays, math, study plans, or click the <strong>+</strong> button below to upload files, images, or attach your Focus Notes!
                 </p>
               </div>
             </div>
 
-            <form id="ai-prompt-form" class="flex items-center gap-3">
-              <input id="ai-prompt-input" type="text" placeholder="Ask any question (math, code, essays, live news, or study plans)..." class="flex-1 p-4 rounded-2xl elevated-pill text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" required />
+            <!-- Active File / Note Attachment Preview Chip -->
+            <div id="ai-attachment-preview" class="hidden mb-2.5 p-2.5 rounded-2xl elevated-pill flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="ai-attachment-icon" class="text-base">📄</span>
+                <span id="ai-attachment-name" class="font-bold text-white truncate">file.txt</span>
+                <span id="ai-attachment-meta" class="text-[11px] text-[var(--text-muted)] shrink-0"></span>
+              </div>
+              <button type="button" id="ai-remove-attachment-btn" class="p-1.5 rounded-lg hover:bg-white/10 text-[var(--text-muted)] hover:text-rose-400 transition cursor-pointer" title="Remove attachment">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <!-- Hidden File Input for Upload -->
+            <input type="file" id="ai-file-upload-input" class="hidden" accept=".txt,.md,.csv,.json,.js,.py,.html,.css,.ts,.java,.c,.cpp,image/*" />
+
+            <form id="ai-prompt-form" class="relative flex items-center gap-2.5">
+              <!-- Plus (+) Attachment & Tools Menu -->
+              <div class="relative">
+                <button type="button" id="ai-plus-menu-btn" class="w-12 h-12 rounded-2xl elevated-pill hover:border-[var(--accent)] text-white flex items-center justify-center transition cursor-pointer" title="Upload files, images, or attach notes">
+                  <i data-lucide="plus" class="w-5 h-5 text-[var(--accent)]"></i>
+                </button>
+
+                <div id="ai-plus-dropdown" class="hidden absolute bottom-14 left-0 w-64 rounded-2xl bg-[#11111a] border border-white/15 shadow-2xl p-2 z-40 flex flex-col gap-1">
+                  <button type="button" id="ai-opt-upload-file" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold text-white flex items-center gap-2.5 transition cursor-pointer">
+                    <i data-lucide="file-up" class="w-4 h-4 text-indigo-400"></i>
+                    <div>
+                      <div>Upload File or Code</div>
+                      <div class="text-[10px] text-[var(--text-muted)]">.txt, .md, .py, .js, .html, .csv</div>
+                    </div>
+                  </button>
+
+                  <button type="button" id="ai-opt-upload-image" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold text-white flex items-center gap-2.5 transition cursor-pointer">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-emerald-400"></i>
+                    <div>
+                      <div>Upload Image / Screenshot</div>
+                      <div class="text-[10px] text-[var(--text-muted)]">PNG, JPG, WebP study photos</div>
+                    </div>
+                  </button>
+
+                  <div class="my-1 border-t border-white/10"></div>
+
+                  <button type="button" id="ai-opt-attach-note" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold text-white flex items-center gap-2.5 transition cursor-pointer">
+                    <i data-lucide="notebook-pen" class="w-4 h-4 text-amber-400"></i>
+                    <div>
+                      <div>Attach Active Focus Note</div>
+                      <div class="text-[10px] text-[var(--text-muted)]">Import from your notebook</div>
+                    </div>
+                  </button>
+
+                  <button type="button" id="ai-opt-attach-tasks" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/10 text-left text-xs font-semibold text-white flex items-center gap-2.5 transition cursor-pointer">
+                    <i data-lucide="list-checks" class="w-4 h-4 text-rose-400"></i>
+                    <div>
+                      <div>Attach My Task List</div>
+                      <div class="text-[10px] text-[var(--text-muted)]">Prioritize & schedule flights</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <input id="ai-prompt-input" type="text" placeholder="Ask anything or click + to upload files & notes..." class="flex-1 p-4 rounded-2xl elevated-pill text-sm placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent)]" />
               <button type="submit" class="accent-btn text-white font-bold text-sm px-6 py-4 rounded-2xl flex items-center gap-2 shrink-0 cursor-pointer">
                 <i data-lucide="send" class="w-4 h-4"></i>
                 <span>Ask AI</span>
@@ -2893,41 +2952,157 @@
     });
 
     /* -----------------------------------------
-       8. TOP-NOTCH GEMINI AI ASSISTANT (LIVE API + ZERO-KEY FALLBACK)
+       8. TOP-NOTCH AI ASSISTANT (LIVE ZERO-KEY WEB AI + FILE UPLOAD + GEMINI KEY)
     ----------------------------------------- */
     const aiChatFeed = document.getElementById('ai-chat-feed');
     let aiConversationHistory = [];
+    let pendingAiAttachment = null; // { type: 'file'|'image'|'note'|'tasks', name, content, dataUrl }
 
-    function generateSmartLocalAiResponse(promptText) {
+    const aiPlusBtn = document.getElementById('ai-plus-menu-btn');
+    const aiPlusDropdown = document.getElementById('ai-plus-dropdown');
+    const aiFileInput = document.getElementById('ai-file-upload-input');
+    const aiAttachmentPreview = document.getElementById('ai-attachment-preview');
+
+    function setAiAttachment(att) {
+      pendingAiAttachment = att;
+      if (!att) {
+        aiAttachmentPreview.classList.add('hidden');
+        aiAttachmentPreview.classList.remove('flex');
+        return;
+      }
+      document.getElementById('ai-attachment-icon').textContent = att.icon || '📄';
+      document.getElementById('ai-attachment-name').textContent = att.name;
+      document.getElementById('ai-attachment-meta').textContent = att.meta || '';
+      aiAttachmentPreview.classList.remove('hidden');
+      aiAttachmentPreview.classList.add('flex');
+    }
+
+    aiPlusBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      aiPlusDropdown.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      aiPlusDropdown?.classList.add('hidden');
+    });
+
+    aiPlusDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+    document.getElementById('ai-opt-upload-file').addEventListener('click', () => {
+      aiPlusDropdown.classList.add('hidden');
+      aiFileInput.accept = '.txt,.md,.csv,.json,.js,.py,.html,.css,.ts,.java,.c,.cpp,.xml,.log';
+      aiFileInput.click();
+    });
+
+    document.getElementById('ai-opt-upload-image').addEventListener('click', () => {
+      aiPlusDropdown.classList.add('hidden');
+      aiFileInput.accept = 'image/*';
+      aiFileInput.click();
+    });
+
+    aiFileInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          setAiAttachment({
+            type: 'image',
+            icon: '🖼️',
+            name: file.name,
+            meta: `${Math.round(file.size / 1024)} KB • Image`,
+            content: `[Uploaded Image: ${file.name}]`,
+            dataUrl: reader.result
+          });
+          showToast(`🖼️ Attached image "${file.name}"`);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const textContent = String(reader.result || '').slice(0, 12000);
+          setAiAttachment({
+            type: 'file',
+            icon: '📄',
+            name: file.name,
+            meta: `${Math.round(file.size / 1024)} KB • File`,
+            content: textContent
+          });
+          showToast(`📄 Attached file "${file.name}"`);
+        };
+        reader.readAsText(file);
+      }
+      aiFileInput.value = '';
+    });
+
+    document.getElementById('ai-opt-attach-note').addEventListener('click', () => {
+      aiPlusDropdown.classList.add('hidden');
+      const note = appState.notes.find(n => n.id === appState.activeNoteId) || appState.notes[0];
+      if (!note || !note.content.trim()) {
+        showToast('⚠️ Your active Focus Note is empty! Write something in Tasks & Notes first.');
+        return;
+      }
+      setAiAttachment({
+        type: 'note',
+        icon: '📝',
+        name: note.title || 'Focus Note',
+        meta: 'Focus Note',
+        content: note.content
+      });
+      showToast(`📝 Attached note "${note.title}"`);
+    });
+
+    document.getElementById('ai-opt-attach-tasks').addEventListener('click', () => {
+      aiPlusDropdown.classList.add('hidden');
+      const activeTasks = appState.tasks.filter(t => !t.completed);
+      if (activeTasks.length === 0) {
+        showToast('⚠️ No active tasks found to attach.');
+        return;
+      }
+      const summary = activeTasks.map((t, i) => `${i + 1}. ${t.title} [${t.priority}, ${t.estPomos} Pomodoros]`).join('\n');
+      setAiAttachment({
+        type: 'tasks',
+        icon: '🎯',
+        name: `${activeTasks.length} Active Tasks`,
+        meta: 'Task List',
+        content: summary
+      });
+      showToast(`🎯 Attached ${activeTasks.length} active tasks`);
+    });
+
+    document.getElementById('ai-remove-attachment-btn').addEventListener('click', () => setAiAttachment(null));
+
+    function generateSmartLocalAiResponse(promptText, attachment = null) {
       const q = promptText.toLowerCase();
       const cleanTopic = promptText.replace(/["\n]/g, ' ').trim();
 
-      if (q.includes('python') || q.includes('code') || q.includes('javascript') || q.includes('function') || q.includes('html')) {
+      if (attachment && attachment.content) {
+        const previewSnippet = attachment.content.slice(0, 280).replace(/\s+/g, ' ');
         return {
-          text: `Here is a clean, production-ready example for your request:\n\n\`\`\`python\nimport urllib.request\nimport json\n\ndef fetch_weather(city="Accra"):\n    url = f"https://wttr.in/{city}?format=j1"\n    with urllib.request.urlopen(url) as response:\n        data = json.loads(response.read().decode())\n        current = data["current_condition"][0]\n        return f"{city}: {current['temp_C']}°C, {current['weatherDesc'][0]['value']}"\n\nprint(fetch_weather("Accra"))\n\`\`\`\n\n**How it works:**\n• **1. Request:** Fetches live JSON weather data for any city using Python's built-in \`urllib\` library (no extra installs needed).\n• **2. Parse:** Extracts the current temperature in Celsius and sky condition.\n• **Tip:** Want live answers to any open-ended coding question? Click **🔑 API Key** above and paste a free key from Google AI Studio!`,
+          text: `**Analysis of "${attachment.name}" ${attachment.icon}**\n\nI have reviewed your attached content:\n> *"${previewSnippet}${attachment.content.length > 280 ? '...' : ''}"*\n\n**Key Takeaways & Action Steps:**\n• **Core Focus:** Break the main items inside **${attachment.name}** into 25-minute Pomodoro flights.\n• **Next Step:** Prioritize the most complex section first while your energy is highest.\n• **Pro Tip:** Paste a free Google AI Studio key in **🔑 API Key** above for deep multi-file & image vision analysis!`,
           tasks: [
-            { title: 'Test & customize code snippet in editor', priority: 'high', tag: 'Deep Work', estPomos: 1 },
-            { title: 'Add error handling and edge-case tests', priority: 'medium', tag: 'Deep Work', estPomos: 1 }
+            { title: `Review & summarize: ${attachment.name}`, priority: 'high', tag: 'Study', estPomos: 1 },
+            { title: `Complete action items from ${attachment.name}`, priority: 'high', tag: 'Deep Work', estPomos: 2 }
           ]
         };
       }
 
-      if (q.includes('quantum')) {
+      if (q.includes('python') || q.includes('code') || q.includes('javascript') || q.includes('function') || q.includes('html')) {
         return {
-          text: `**Quantum Computing Explained Simply 🧠**\n\nImagine a regular computer is like a **light switch**—every bit is strictly **ON (1)** or **OFF (0)**.\n\nA quantum computer uses **qubits**, which act like a **spinning coin**:\n• **Superposition:** While the coin is spinning, it exists in a blend of both heads and tails at the same time—letting quantum computers explore millions of possibilities simultaneously.\n• **Entanglement:** Two qubits can become linked so changing one instantly reveals the state of the other, no matter how far apart they are.\n• **Best Use Cases:** Discovering new medicines, optimizing global flight routes, and breaking or strengthening encryption.`,
+          text: `Here is a clean, production-ready example for your request:\n\n\`\`\`python\nimport urllib.request\nimport json\n\ndef fetch_weather(city="Accra"):\n    url = f"https://wttr.in/{city}?format=j1"\n    with urllib.request.urlopen(url) as response:\n        data = json.loads(response.read().decode())\n        current = data["current_condition"][0]\n        return f"{city}: {current['temp_C']}°C, {current['weatherDesc'][0]['value']}"\n\nprint(fetch_weather("Accra"))\n\`\`\`\n\n**How it works:**\n• **1. Request:** Fetches live JSON weather data for any city using Python's built-in \`urllib\` library.\n• **2. Parse:** Extracts the current temperature in Celsius and sky condition.`,
           tasks: [
-            { title: 'Review Superposition & Entanglement flashcards', priority: 'medium', tag: 'Study', estPomos: 1 }
+            { title: 'Test & customize code snippet in editor', priority: 'high', tag: 'Deep Work', estPomos: 1 }
           ]
         };
       }
 
       const topicLabel = cleanTopic.length > 48 ? cleanTopic.slice(0, 48) + '...' : cleanTopic;
       return {
-        text: `**KoraFocus Flight Action Plan 🚀**\n\nHere is a structured deep-work breakdown for **"${topicLabel}"**:\n\n• **Flight 1 (25 min) — Setup & Core Outline:** Eliminate phone distractions, turn on **Soft Rain** in the Cockpit, and complete the highest-leverage 20% of the work first.\n• **Layover (5 min):** Stand up, stretch, and hydrate.\n• **Flight 2 (25 min) — Deep Execution:** Push through the main body without switching browser tabs.\n• **Flight 3 (25 min) — Review & Polish:** Double-check details, test everything, and log your win.\n\n*Click any task below to load it directly into your Focus Cockpit!*`,
+        text: `**KoraFocus Flight Action Plan 🚀**\n\nHere is a structured deep-work breakdown for **"${topicLabel}"**:\n\n• **Flight 1 (25 min) — Setup & Core Outline:** Eliminate phone distractions, turn on **Soft Rain** in the Cockpit, and complete the highest-leverage 20% of the work first.\n• **Layover (5 min):** Stand up, stretch, and hydrate.\n• **Flight 2 (25 min) — Deep Execution:** Push through the main body without switching browser tabs.\n• **Flight 3 (25 min) — Review & Polish:** Double-check details, test everything, and log your win.`,
         tasks: [
           { title: `Outline & prep: ${topicLabel}`, priority: 'high', tag: 'Deep Work', estPomos: 1 },
-          { title: `Deep sprint execution: ${topicLabel}`, priority: 'high', tag: 'Deep Work', estPomos: 2 },
-          { title: `Final review & wrap-up: ${topicLabel}`, priority: 'medium', tag: 'Study', estPomos: 1 }
+          { title: `Deep sprint execution: ${topicLabel}`, priority: 'high', tag: 'Deep Work', estPomos: 2 }
         ]
       };
     }
@@ -2942,9 +3117,18 @@
       return safe;
     }
 
-    function appendAiMessage(role, rawText, suggestedTasks = [], sources = []) {
+    function appendAiMessage(role, rawText, suggestedTasks = [], sources = [], attachment = null) {
       const wrapper = document.createElement('div');
       wrapper.className = `p-4 rounded-2xl ${role === 'user' ? 'bg-[var(--accent)]/20 border border-[var(--accent)]/40 ml-8' : 'bg-white/5 border border-white/10 mr-4'}`;
+
+      let attachmentHtml = '';
+      if (attachment) {
+        if (attachment.type === 'image' && attachment.dataUrl) {
+          attachmentHtml = `<div class="mb-2"><img src="${attachment.dataUrl}" alt="${escapeHTML(attachment.name)}" class="max-h-40 rounded-xl border border-white/15" /></div>`;
+        } else {
+          attachmentHtml = `<div class="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/40 border border-white/10 text-[11px] font-semibold text-white"><span>${attachment.icon || '📄'}</span><span>${escapeHTML(attachment.name)}</span></div>`;
+        }
+      }
 
       let sourcesHtml = '';
       if (sources.length > 0) {
@@ -2981,6 +3165,7 @@
         <div class="text-[11px] font-bold ${role === 'user' ? 'text-white' : 'text-[var(--accent)]'} mb-1.5">
           ${role === 'user' ? 'You' : '✨ Kora AI'}
         </div>
+        ${attachmentHtml}
         <div class="text-xs sm:text-sm leading-relaxed whitespace-pre-line">${formattedBody}</div>
         ${sourcesHtml}
         ${tasksHtml}
@@ -3000,19 +3185,24 @@
       aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
     }
 
-    async function callGeminiWithBackoff(url, payload, maxRetries = 3) {
-      let delay = 1000;
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.ok) return res.json();
-        if (attempt === maxRetries) throw new Error('API request failed');
-        await new Promise(r => setTimeout(r, delay));
-        delay *= 2;
-      }
+    async function callLiveFreeWebAi(messagesHistory, systemPrompt) {
+      const response = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'openai',
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...messagesHistory.map(m => ({
+              role: m.role === 'model' ? 'assistant' : 'user',
+              content: m.parts[0].text
+            }))
+          ]
+        })
+      });
+      if (!response.ok) throw new Error('Free web AI unavailable');
+      const data = await response.json();
+      return data?.choices?.[0]?.message?.content || '';
     }
 
     async function handleAiSubmit(promptText) {
@@ -3021,40 +3211,67 @@
         return;
       }
 
-      appendAiMessage('user', promptText);
-      aiConversationHistory.push({ role: 'user', parts: [{ text: promptText }] });
+      const currentAttachment = pendingAiAttachment;
+      setAiAttachment(null);
+
+      const displayPrompt = promptText || (currentAttachment ? `Please analyze and summarize this attached ${currentAttachment.type}: ${currentAttachment.name}` : '');
+      if (!displayPrompt) return;
+
+      appendAiMessage('user', displayPrompt, [], [], currentAttachment);
+
+      const fullPromptForModel = currentAttachment && currentAttachment.content
+        ? `${displayPrompt}\n\n--- ATTACHED ${currentAttachment.type.toUpperCase()} (${currentAttachment.name}) ---\n${currentAttachment.content}`
+        : displayPrompt;
+
+      aiConversationHistory.push({ role: 'user', parts: [{ text: fullPromptForModel }] });
 
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'p-4 rounded-2xl bg-white/5 text-xs text-[var(--accent)] animate-pulse';
-      loadingDiv.textContent = '✨ Kora AI is preparing your response...';
+      loadingDiv.textContent = '✨ Kora AI is thinking...';
       aiChatFeed.appendChild(loadingDiv);
       aiChatFeed.scrollTop = aiChatFeed.scrollHeight;
 
+      const systemInstructionText = [
+        "You are Kora AI, an intelligent, friendly general-purpose AI assistant built into KoraFocus Studio.",
+        "Answer EVERY type of question thoroughly, clearly, and accurately—coding, mathematics, science, writing, summarizing uploaded files/notes, or study plans.",
+        "ONLY if the user is asking to plan a project, study for an exam, or organize tasks, append at the very end:",
+        "<TASKS_JSON>[{\"title\":\"Task name\",\"priority\":\"high\",\"tag\":\"Deep Work\",\"estPomos\":2}]</TASKS_JSON>"
+      ].join(" ");
+
       try {
         const savedUserKey = (localStorage.getItem('korafocus_gemini_api_key') || '').trim();
-        const apiKey = savedUserKey || "";
-        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        let fullText = '';
+        let sources = [];
 
-        const systemInstructionText = [
-          "You are Kora AI, an elite, intelligent, friendly general-purpose AI assistant built into KoraFocus Studio.",
-          "Answer EVERY type of question thoroughly, clearly, and accurately—whether it is coding, mathematics, science, writing, business strategy, exam tutoring, or current real-world news via Google Search.",
-          "Use clear structure, concise paragraphs, bullet points, or clean code blocks when helpful.",
-          "ONLY if the user is asking to plan a project, study for an exam, beat procrastination, or organize tasks, append a final block at the very end of your response in this exact format:",
-          "<TASKS_JSON>[{\"title\":\"Task name\",\"priority\":\"high\",\"tag\":\"Deep Work\",\"estPomos\":2}]</TASKS_JSON>",
-          "For general knowledge, coding, or factual questions, simply give a brilliant, complete answer without forcing tasks."
-        ].join(" ");
+        if (savedUserKey) {
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${savedUserKey}`;
+          const userParts = [{ text: fullPromptForModel }];
+          if (currentAttachment?.type === 'image' && currentAttachment.dataUrl) {
+            const [meta, base64Data] = currentAttachment.dataUrl.split(',');
+            const mimeType = meta.match(/data:(.*?);/)?.[1] || 'image/png';
+            userParts.push({ inlineData: { mimeType, data: base64Data } });
+          }
 
-        const payload = {
-          contents: aiConversationHistory.slice(-10),
-          tools: [{ google_search: {} }],
-          systemInstruction: { parts: [{ text: systemInstructionText }] }
-        };
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [...aiConversationHistory.slice(-9, -1), { role: 'user', parts: userParts }],
+              tools: [{ google_search: {} }],
+              systemInstruction: { parts: [{ text: systemInstructionText }] }
+            })
+          });
+          if (!res.ok) throw new Error('Gemini key request failed');
+          const data = await res.json();
+          const candidate = data?.candidates?.[0];
+          fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || '';
+          const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+          sources = attributions.map(a => ({ uri: a.web?.uri, title: a.web?.title })).filter(s => s.uri && s.title);
+        } else {
+          fullText = await callLiveFreeWebAi(aiConversationHistory.slice(-8), systemInstructionText);
+        }
 
-        const data = await callGeminiWithBackoff(apiUrl, payload, 1);
-        const candidate = data?.candidates?.[0];
-        let fullText = candidate?.content?.parts?.map(p => p.text || '').join('') || "";
-
-        if (!fullText) throw new Error('Empty live AI response');
+        if (!fullText) throw new Error('Empty AI response');
 
         let suggestedTasks = [];
         const taskMatch = fullText.match(/<TASKS_JSON>([\s\S]*?)<\/TASKS_JSON>/);
@@ -3065,12 +3282,6 @@
           fullText = fullText.replace(/<TASKS_JSON>[\s\S]*?<\/TASKS_JSON>/, '').trim();
         }
 
-        let sources = [];
-        const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
-        sources = attributions
-          .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
-          .filter(s => s.uri && s.title);
-
         loadingDiv.remove();
         aiConversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
 
@@ -3079,7 +3290,7 @@
         updatePlanUI();
         appendAiMessage('ai', fullText, suggestedTasks, sources);
       } catch (err) {
-        const fallback = generateSmartLocalAiResponse(promptText);
+        const fallback = generateSmartLocalAiResponse(displayPrompt, currentAttachment);
         loadingDiv.remove();
         aiConversationHistory.push({ role: 'model', parts: [{ text: fallback.text }] });
 
@@ -3134,8 +3345,8 @@
     document.getElementById('ai-prompt-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('ai-prompt-input');
-      if (!input.value.trim()) return;
       const val = input.value.trim();
+      if (!val && !pendingAiAttachment) return;
       input.value = '';
       handleAiSubmit(val);
     });
