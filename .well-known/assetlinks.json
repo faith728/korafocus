@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.faith728.twa",
+      "sha256_cert_fingerprints": [
+        "31:F7:5C:DA:92:3C:30:80:92:82:C9:5E:0D:DD:57:8E:8B:11:4E:D7:89:97:F5:C5:5B:B1:02:C5:CB:E9:7B:A6"
+      ]
+    }
+  }
+]
